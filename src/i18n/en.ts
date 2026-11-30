@@ -225,6 +225,8 @@ export const EN_PROJECTS: Record<ProjectId, ProjectCopy> = {
 /** VI: ContactWindow.tsx. The form labels and placeholders are already English. */
 export const EN_CONTACT: ContactCopy = {
   availability: "Available for remote · Hanoi, Vietnam",
+  freelance:
+    "Have a web project that needs both frontend and backend? I'm open to freelance projects, working remotely with clients in Vietnam and abroad.",
   location: "Hanoi, Vietnam · UTC+7",
   sent: "Sent — I will reply as soon as I can.",
   failedBefore: "Sending failed. Please email me directly at",

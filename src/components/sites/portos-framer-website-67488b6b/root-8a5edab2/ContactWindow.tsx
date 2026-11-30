@@ -108,6 +108,8 @@ type SendStatus = "idle" | "sending" | "sent" | "error";
  */
 const VI_COPY: ContactCopy = {
   availability: "Available for remote · Hà Nội, Việt Nam",
+  freelance:
+    "Có dự án web cần người làm cả frontend lẫn backend? Tôi nhận dự án freelance, làm việc từ xa với khách trong nước và quốc tế.",
   location: "Hà Nội, Việt Nam · UTC+7",
   sent: "Đã gửi thành công — tôi sẽ phản hồi sớm nhất có thể.",
   failedBefore: "Gửi không thành công. Vui lòng gửi trực tiếp tới",
@@ -121,6 +123,10 @@ const BUTTON_LABEL: Record<SendStatus, string> = {
   sent: "Send Message",
   error: "Send Message",
 };
+
+/** The grey secondary lines under "Let's talk": availability, then the freelance line. */
+const INTRO_LINE =
+  "font-display text-[16px] font-normal leading-[22.4px] tracking-[-0.16px] text-black/60";
 
 /** Every icon in the right column renders at this size. */
 const ICON_CLASS = "size-[13px] shrink-0";
@@ -230,9 +236,10 @@ export function ContactWindow() {
             <h2 className="font-display text-[40px] font-normal leading-[1.2] tracking-[-0.04em] text-black min-[640px]:text-[56px] min-[880px]:text-[72px]">
               {"Let's talk"}
             </h2>
-            <p className="font-display text-[16px] font-normal leading-[22.4px] tracking-[-0.16px] text-black/60">
-              {copy.availability}
-            </p>
+            <p className={INTRO_LINE}>{copy.availability}</p>
+            {/* The invitation to freelance clients: one quiet line in the same
+                grey as the availability above it, not a banner or a button. */}
+            <p className={INTRO_LINE}>{copy.freelance}</p>
           </div>
 
           {/* Form & Contact */}

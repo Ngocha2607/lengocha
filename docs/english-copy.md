@@ -135,6 +135,7 @@ Vietnamese original: `PROJECTS` in `ProjectsWindow.tsx`. Titles, tags and image 
 Vietnamese original: `ContactWindow.tsx`. The heading (“Let's talk”), field labels, placeholders, the button and “Available for remote work” were already English and are unchanged.
 
 - Under the heading: “Available for remote · Hanoi, Vietnam”
+- Under that, for freelance clients: “Have a web project that needs both frontend and backend? I'm open to freelance projects, working remotely with clients in Vietnam and abroad.”
 - Location: “Hanoi, Vietnam · UTC+7”
 - After a successful send: “Sent — I will reply as soon as I can.”
 - After a failed send: “Sending failed. Please email me directly at ngocha2k0.ln@gmail.com.”

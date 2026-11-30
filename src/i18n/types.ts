@@ -106,6 +106,8 @@ export interface ProjectCopy {
 export interface ContactCopy {
   /** Under "Let's talk". */
   availability: string;
+  /** Under the availability line: the one-line invitation to freelance clients. */
+  freelance: string;
   location: string;
   sent: string;
   /** The failure line is split around the email link. */
