@@ -35,6 +35,8 @@ to match any reference site.
 - `npm run typecheck` — TypeScript check
 - `npm run check` — Run lint + typecheck + build
 - `npm run cv:build` — Rebuild the CV PDFs in `public/` from `cv/` (see `cv/README.md`)
+- `npm run indexnow -- --since <date> | --all [--dry-run]` — Submit live sitemap
+  URLs to IndexNow; also run by `.github/workflows/indexnow.yml` (see README)
 
 ## Code Style
 - TypeScript strict mode, no `any`
@@ -56,6 +58,8 @@ to match any reference site.
 ```
 cv/                 # CV source: content.vi.json / content.en.json (all the text),
                     # template.html + cv.css, build.mjs (headless Chromium -> PDF), fonts/
+scripts/
+  indexnow.mjs      # Live sitemap -> IndexNow; key is public/<32 hex>.txt
 src/
   app/
     (vi)/           # Vietnamese pages, at the root URLs — own root layout, <html lang="vi">

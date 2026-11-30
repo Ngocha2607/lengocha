@@ -42,6 +42,7 @@ npm run dev          # http://localhost:3000
 | `npm run typecheck` | `tsc --noEmit`             |
 | `npm run check`     | lint + typecheck + build   |
 | `npm run cv:build`  | Rebuild the CV PDFs        |
+| `npm run indexnow`  | Submit URLs to IndexNow    |
 
 The CV PDFs in `public/` are generated from `cv/`; see `cv/README.md` for how
 to edit and rebuild them.
@@ -63,10 +64,49 @@ everything else works untouched.
 
 `.env.example` documents the Notion database properties the integration expects.
 
+## IndexNow
+
+New and changed pages are pushed to [IndexNow](https://www.indexnow.org), which
+passes them to Bing, Yandex, Seznam, Naver and Yep, so nobody has to submit URLs
+by hand. Google does not take part; it reads `/sitemap.xml`.
+
+- **Key:** `public/2b40e7d1d99ed2b3326863a2aba6aa5c.txt`, served at
+  `https://lengocha.vercel.app/2b40e7d1d99ed2b3326863a2aba6aa5c.txt`. Its name
+  is the key and its only content is the key, with no trailing newline. It is
+  public by design: it proves a submission comes from whoever controls the site.
+  To rotate it, replace the file with a new `<32 hex chars>.txt`; the script
+  finds it by its name.
+- **Script:** `scripts/indexnow.mjs` reads the **live** sitemap, keeps only URLs
+  on `lengocha.vercel.app`, checks the key file is live, and POSTs the list to
+  `https://api.indexnow.org/indexnow`. 200 and 202 count as success; anything
+  else exits non-zero.
+- **Workflow:** `.github/workflows/indexnow.yml` runs it after every successful
+  Vercel deploy to the `Production` environment and daily at 01:17 UTC, each
+  time sending URLs whose `lastmod` is in the last 2 days. The daily run is what
+  catches Notion posts, which go live without a deploy. A post is only sent if
+  its Notion date is within those 2 days; for a back-dated one, use `--since`.
+  No secrets, `contents: read` only.
+
+By hand:
+
+```bash
+npm run indexnow -- --all --dry-run          # print the payload, send nothing
+npm run indexnow -- --since 2026-11-28       # lastmod on/after a date
+npm run indexnow -- --all                    # every URL in the sitemap
+
+gh workflow run indexnow.yml                 # the same from GitHub: last 2 days
+gh workflow run indexnow.yml -f all=true     # ... or every URL
+```
+
+Submissions show up in Bing Webmaster Tools under _IndexNow_. GitHub turns off
+scheduled workflows in a repository with no activity for 60 days; re-enable it
+from the Actions tab if that happens.
+
 ## Layout
 
 ```
 cv/                 # CV source: content per language, template, build script
+scripts/indexnow.mjs  # IndexNow submission (see above)
 src/
   app/
     api/writing/    # Notion-backed routes for the Writing window
