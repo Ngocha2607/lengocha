@@ -64,7 +64,7 @@ export const PAGE_UPDATED_AT = {
   experience: "2026-11-27T14:22:08+07:00", // d610411: English copy edits
   projects: "2026-11-27T12:34:11+07:00", // 78f08a8: English copy edits
   writing: "2026-11-27T16:00:33+07:00", // 2889d5f: English card for the AWS article
-  contact: "2026-11-27T14:22:08+07:00", // d610411: the CV link moved to the new PDFs
+  contact: "2026-11-30T16:30:00+07:00", // the freelance line under "Let's talk", both languages
   resume: "2026-11-27T15:44:02+07:00", // f3379b2: the CV's summary and project order
   decisions: "2026-11-27T14:22:08+07:00", // d610411: English copy edits
   gallery: "2026-11-27T12:29:45+07:00", // 78ae9f0: the English page was added
