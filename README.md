@@ -42,6 +42,7 @@ npm run dev          # http://localhost:3000
 | `npm run typecheck` | `tsc --noEmit`             |
 | `npm run check`     | lint + typecheck + build   |
 | `npm run cv:build`  | Rebuild the CV PDFs        |
+| `npm run indexnow`  | Submit URLs to IndexNow    |
 
 The CV PDFs in `public/` are generated from `cv/`; see `cv/README.md` for how
 to edit and rebuild them.
@@ -63,10 +64,64 @@ everything else works untouched.
 
 `.env.example` documents the Notion database properties the integration expects.
 
+## IndexNow
+
+New and changed pages are pushed to [IndexNow](https://www.indexnow.org), which
+passes them to Bing, Yandex, Seznam, Naver and Yep, so nobody has to submit URLs
+by hand. Google does not take part; it reads `/sitemap.xml`.
+
+- **Key:** `public/2b40e7d1d99ed2b3326863a2aba6aa5c.txt`, served at
+  `https://lengocha.vercel.app/2b40e7d1d99ed2b3326863a2aba6aa5c.txt`. Its name
+  is the key and its only content is the key, with no trailing newline. It is
+  public by design: it proves a submission comes from whoever controls the site.
+  To rotate it, replace the file with a new `<32 hex chars>.txt`; the script
+  finds it by its name.
+- **Script:** `scripts/indexnow.mjs` reads the **live** sitemap, keeps only URLs
+  on `lengocha.vercel.app`, checks the key file is live, and POSTs the list to
+  `https://api.indexnow.org/indexnow`. 200 and 202 count as success; anything
+  else exits non-zero.
+- **Only what changed:** IndexNow asks for changed URLs only, never the same
+  unchanged URL again. Each successful workflow run saves the sitemap it saw
+  (every URL and its `lastmod`) as an `indexnow-state` artifact. The next run
+  finds the last successful run through the GitHub API, downloads that snapshot
+  and sends only URLs that are **new or whose `lastmod` moved**. With no
+  snapshot to compare with, it sends `lastmod` from the last 24 hours instead.
+- **Honest `lastmod`:** home and the window pages carry when their **copy** last
+  changed, from `PAGE_UPDATED_AT` in `src/lib/sections.ts`, not the deploy time.
+  So a deploy that changes no copy sends nothing. **When you change a page's
+  copy, bump its entry there.** Home carries the newest entry. The Writing list
+  carries the newer of its entry and the newest post. Articles carry their
+  Notion date, so a new post is sent once it appears, but an edit to a
+  published post is not sent unless its date changes.
+- **Workflow:** `.github/workflows/indexnow.yml` runs after every successful
+  Vercel deploy to the `Production` environment, daily at 01:17 UTC (that run
+  catches Notion posts, which go live without a deploy) and by hand. Its
+  permissions are `contents: read` and `actions: read`, with no secrets.
+
+By hand:
+
+```bash
+npm run indexnow -- --all --dry-run          # print the payload, send nothing
+npm run indexnow -- --since 2026-11-28       # lastmod on/after a date
+npm run indexnow -- --all --save last.json   # every URL, and save a snapshot
+npm run indexnow -- --previous last.json     # only what changed since that snapshot
+
+gh workflow run indexnow.yml                 # the same from GitHub: what changed
+gh workflow run indexnow.yml -f all=true     # ... or every URL
+```
+
+If a run ever fails on a broken snapshot, run it once with `all=true`. That run
+does not read a snapshot and saves a fresh one.
+
+Submissions show up in Bing Webmaster Tools under _IndexNow_. GitHub turns off
+scheduled workflows in a repository with no activity for 60 days; re-enable it
+from the Actions tab if that happens.
+
 ## Layout
 
 ```
 cv/                 # CV source: content per language, template, build script
+scripts/indexnow.mjs  # IndexNow submission (see above)
 src/
   app/
     api/writing/    # Notion-backed routes for the Writing window

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { LOCALES, localizedPath } from "@/i18n/locale";
 import { getPublishedPosts } from "@/lib/notion";
-import { SECTION_PATHS } from "@/lib/sections";
+import { PAGE_UPDATED_AT, pageUpdatedAt, SECTION_PATHS, type ContentPage } from "@/lib/sections";
 import { languageAlternates } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
@@ -19,16 +19,21 @@ import { absoluteUrl } from "@/lib/site";
  * advertise whatever Notion held during `next build` forever. The 60s list memo
  * inside `getPublishedPosts` keeps crawler traffic off Notion.
  *
- * `lastModified`, per kind of page:
- *   - home and the window pages change only when the site is deployed, so they
- *     carry the build time (stamped in next.config.ts);
- *   - the Writing list changes when a post is added, so it carries the newest
+ * `lastModified` is when the page's content last changed, never the deploy
+ * time, so an unchanged page keeps its date across deploys (IndexNow and
+ * Google both act on it):
+ *   - a window page carries its date from PAGE_UPDATED_AT in lib/sections.ts;
+ *   - home carries the newest date in PAGE_UPDATED_AT, its own included;
+ *   - the Writing list carries the newer of its own date there and the newest
  *     post's date;
  *   - an article carries its own date.
  */
 export const dynamic = "force-dynamic";
 
-const BUILT_AT = process.env.SITE_BUILT_AT ? new Date(process.env.SITE_BUILT_AT) : undefined;
+/** The newest of the given dates, or undefined if there are none. */
+function newest(dates: (Date | undefined)[]): Date | undefined {
+  return dates.reduce<Date | undefined>((a, b) => (!b || (a && a >= b) ? a : b), undefined);
+}
 
 /** Window pages, in the order a visitor meets them. Writing is listed separately. */
 const SECTION_PRIORITY: Record<Exclude<keyof typeof SECTION_PATHS, "writing">, number> = {
@@ -64,19 +69,20 @@ function translatedPage(
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Empty when Notion is unconfigured — the fixed pages still list.
   const posts = await getPublishedPosts();
-  const newestPost = posts.length > 0 ? new Date(posts[0].date) : BUILT_AT;
+  const newestPost = posts.length > 0 ? new Date(posts[0].date) : undefined;
+  const home = newest((Object.keys(PAGE_UPDATED_AT) as ContentPage[]).map(pageUpdatedAt));
 
   return [
-    ...translatedPage("/", { lastModified: BUILT_AT, changeFrequency: "monthly", priority: 1 }),
+    ...translatedPage("/", { lastModified: home, changeFrequency: "monthly", priority: 1 }),
     ...(Object.keys(SECTION_PRIORITY) as (keyof typeof SECTION_PRIORITY)[]).flatMap((app) =>
       translatedPage(SECTION_PATHS[app], {
-        lastModified: BUILT_AT,
+        lastModified: pageUpdatedAt(app),
         changeFrequency: "monthly",
         priority: SECTION_PRIORITY[app],
       }),
     ),
     ...translatedPage(SECTION_PATHS.writing, {
-      lastModified: newestPost,
+      lastModified: newest([pageUpdatedAt("writing"), newestPost]),
       changeFrequency: "weekly",
       priority: 0.8,
     }),

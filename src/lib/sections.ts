@@ -37,6 +37,50 @@ export function isSectionApp(app: PortosAppId): app is SectionApp {
   return app in SECTION_PATHS;
 }
 
+/** A page with its own content date: home, or one of the windows above. */
+export type ContentPage = "home" | SectionApp;
+
+/**
+ * When each page's CONTENT last changed: the sitemap's `<lastmod>` for that
+ * page in both languages. IndexNow resubmits a page when its lastmod moves (see
+ * scripts/indexnow.mjs), and Google reads it to decide what to recrawl, so it
+ * has to mean "the copy changed", not "the site was deployed".
+ *
+ * BUMP THE ENTRY WHEN YOU CHANGE THAT PAGE'S COPY, in either language, its meta
+ * description included: set it to the time of the change, e.g. the output of
+ * `new Date().toISOString()`. Layout, styling and code-only changes are not
+ * content and leave it alone.
+ *
+ * Derived values, so not listed: home's lastmod is the newest of ALL these
+ * entries (its own intro and every window), and the Writing list's is the newer
+ * of its entry here and the newest post. Articles carry their Notion dates.
+ *
+ * Seeded on 2026-11-30 from git history, as the latest commit that changed each
+ * page's copy. The Resume window shows the CV, so its date follows cv/content.*.json.
+ */
+export const PAGE_UPDATED_AT = {
+  home: "2026-11-27T12:34:11+07:00", // 78f08a8: the intro widget's English copy
+  about: "2026-11-27T15:56:48+07:00", // 80a7c76: intro trimmed in both languages
+  experience: "2026-11-27T14:22:08+07:00", // d610411: English copy edits
+  projects: "2026-11-27T12:34:11+07:00", // 78f08a8: English copy edits
+  writing: "2026-11-27T16:00:33+07:00", // 2889d5f: English card for the AWS article
+  contact: "2026-11-27T14:22:08+07:00", // d610411: the CV link moved to the new PDFs
+  resume: "2026-11-27T15:44:02+07:00", // f3379b2: the CV's summary and project order
+  decisions: "2026-11-27T14:22:08+07:00", // d610411: English copy edits
+  gallery: "2026-11-27T12:29:45+07:00", // 78ae9f0: the English page was added
+} as const satisfies Record<ContentPage, string>;
+
+/**
+ * PAGE_UPDATED_AT[page] as a Date, or undefined (the page goes out with no
+ * lastmod) if the entry is not a valid date, so a typo cannot break the sitemap.
+ */
+export function pageUpdatedAt(page: ContentPage): Date | undefined {
+  const date = new Date(PAGE_UPDATED_AT[page]);
+  if (!Number.isNaN(date.getTime())) return date;
+  console.error(`PAGE_UPDATED_AT.${page} is not a valid date: "${PAGE_UPDATED_AT[page]}"`);
+  return undefined;
+}
+
 /**
  * The URL a window lives at in the given language (`/about`, `/en/about`), or
  * null for a window that has none.
