@@ -35,8 +35,8 @@ to match any reference site.
 - `npm run typecheck` — TypeScript check
 - `npm run check` — Run lint + typecheck + build
 - `npm run cv:build` — Rebuild the CV PDFs in `public/` from `cv/` (see `cv/README.md`)
-- `npm run indexnow -- --since <date> | --all [--dry-run]` — Submit live sitemap
-  URLs to IndexNow; also run by `.github/workflows/indexnow.yml` (see README)
+- `npm run indexnow -- --previous <file> | --since <date> | --all [--save <file>] [--dry-run]`
+  — Submit live sitemap URLs to IndexNow; also run by `.github/workflows/indexnow.yml` (see README)
 
 ## Code Style
 - TypeScript strict mode, no `any`
@@ -53,6 +53,9 @@ to match any reference site.
   (`min-[810px]:`, `max-[809px]:`) because Tailwind's defaults do not line up.
 - Verify visually before claiming a UI change works. `npm run check` proves it
   compiles, not that it looks right.
+- Changed a page's copy (either language, meta description included)? Bump its
+  entry in `PAGE_UPDATED_AT` (`src/lib/sections.ts`). It is that page's sitemap
+  `lastmod`, and IndexNow only resubmits a page when it moves.
 
 ## Project Structure
 ```

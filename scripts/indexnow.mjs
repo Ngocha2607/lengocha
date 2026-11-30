@@ -3,14 +3,24 @@
  * every other engine that shares IndexNow submissions: Yandex, Seznam, Naver,
  * Yep) recrawls them without anyone submitting URLs by hand.
  *
+ *   npm run indexnow -- --previous last.json   pages that are new or changed since a snapshot
  *   npm run indexnow -- --since 2026-11-28     pages whose lastmod is on/after that
  *   npm run indexnow -- --all                  every page in the sitemap
  *   npm run indexnow -- --all --dry-run        print the payload, send nothing
+ *   ... --save next.json                       also write this run's snapshot
  *
  * The URLs come from the LIVE sitemap, not from this checkout: it is what the
  * engines will crawl, and it carries the Notion articles, which only exist at
  * request time. Only URLs on HOST are ever sent; anything else in the sitemap
  * is reported and dropped.
+ *
+ * IndexNow asks for changed URLs only, never the same unchanged URL again. So
+ * the workflow saves a snapshot (every URL and its lastmod) after each
+ * successful run, and the next run sends `--previous` that snapshot: a URL goes
+ * out only if it is new or its lastmod differs. That is exact whatever the
+ * dates are. Comparing lastmod with the time of the last run is not: Notion
+ * dates are midnight UTC and copy dates are set before the merge, so both are
+ * usually OLDER than the last run, and the change would never be sent.
  *
  * The key is the name of the one `public/<32 hex>.txt` file, whose content is
  * the key itself — that file is how an engine checks a submission really comes
@@ -24,7 +34,7 @@
  * .github/workflows/indexnow.yml after each production deploy and once a day.
  */
 
-import { readdir, readFile } from "node:fs/promises";
+import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -56,13 +66,21 @@ const STATUS_MEANING = {
   429: "too many requests (seen as potential spam)",
 };
 
-const USAGE = `Usage: node scripts/indexnow.mjs (--all | --since <ISO date>) [--dry-run]
+const USAGE = `Usage: node scripts/indexnow.mjs (--previous <file> | --since <ISO date> | --all)
+                                [--save <file>] [--dry-run]
 
-  --all             submit every URL in ${SITEMAP_URL}
+  --previous <file> submit URLs that are new, or whose <lastmod> differs, compared
+                    with a snapshot written by --save on an earlier run
   --since <date>    submit URLs whose <lastmod> is on or after <date>
                     (e.g. 2026-11-28 or 2026-11-28T09:00:00Z; a date alone is UTC midnight)
+  --all             submit every URL in ${SITEMAP_URL}
+  --save <file>     when the run succeeds (a dry run too), write the sitemap's URLs and
+                    lastmods to <file>, for a later --previous
   --dry-run         print the payload and send nothing
   -h, --help        show this help`;
+
+/** Bumped if the snapshot's shape ever changes, so an old one is refused, not misread. */
+const SNAPSHOT_VERSION = 1;
 
 class UsageError extends Error {}
 
@@ -72,8 +90,10 @@ function parseOptions(argv) {
     ({ values } = parseArgs({
       args: argv,
       options: {
-        all: { type: "boolean", default: false },
+        previous: { type: "string" },
         since: { type: "string" },
+        all: { type: "boolean", default: false },
+        save: { type: "string" },
         "dry-run": { type: "boolean", default: false },
         help: { type: "boolean", short: "h", default: false },
       },
@@ -84,8 +104,9 @@ function parseOptions(argv) {
     throw new UsageError(error.message);
   }
   if (values.help) return { help: true };
-  if (values.all === (values.since !== undefined)) {
-    throw new UsageError("pass exactly one of --all or --since <date>");
+  const modes = [values.previous !== undefined, values.since !== undefined, values.all];
+  if (modes.filter(Boolean).length !== 1) {
+    throw new UsageError("pass exactly one of --previous <file>, --since <date> or --all");
   }
 
   let since;
@@ -97,7 +118,13 @@ function parseOptions(argv) {
       throw new UsageError(`--since wants an ISO date such as 2026-11-28, got "${values.since}"`);
     }
   }
-  return { all: values.all, since, dryRun: values["dry-run"] };
+  return {
+    previous: values.previous,
+    since,
+    all: values.all,
+    save: values.save,
+    dryRun: values["dry-run"],
+  };
 }
 
 /** The key, from the single public/<32 hex>.txt file, which must contain exactly its own name. */
@@ -191,17 +218,83 @@ async function loadSitemap() {
   return entries;
 }
 
-function selectUrls(entries, { all, since }) {
-  const foreign = entries.filter((entry) => !isOnHost(entry.url));
-  for (const entry of foreign) console.warn(`  skipped, not on ${HOST}: ${entry.url}`);
-
-  const onHost = entries.filter((entry) => isOnHost(entry.url));
-  const chosen = all ? onHost : onHost.filter((entry) => entry.lastmod && entry.lastmod >= since);
-  if (!all) {
-    const undated = onHost.filter((entry) => !entry.lastmod).length;
-    if (undated > 0) console.warn(`  ${undated} URL(s) have no <lastmod> and were left out`);
+/**
+ * Every URL in the sitemap that is on HOST, once, mapped to its lastmod as an
+ * ISO string (null when it has none). This is also what --save writes.
+ */
+function pagesOnHost(entries) {
+  const pages = new Map();
+  for (const entry of entries) {
+    if (!isOnHost(entry.url)) {
+      console.warn(`  skipped, not on ${HOST}: ${entry.url}`);
+    } else if (!pages.has(entry.url)) {
+      pages.set(entry.url, entry.lastmod ? entry.lastmod.toISOString() : null);
+    }
   }
-  return [...new Set(chosen.map((entry) => entry.url))];
+  return pages;
+}
+
+/** A snapshot written by writeSnapshot: when it was taken, and its URL -> lastmod map. */
+async function readSnapshot(file) {
+  let data;
+  try {
+    data = JSON.parse(await readFile(file, "utf8"));
+  } catch (error) {
+    throw new Error(`could not read the snapshot ${file}: ${error.message}`);
+  }
+  const urls = data?.urls;
+  const valid =
+    data?.version === SNAPSHOT_VERSION &&
+    typeof urls === "object" &&
+    urls !== null &&
+    !Array.isArray(urls) &&
+    Object.values(urls).every((lastmod) => lastmod === null || typeof lastmod === "string");
+  if (!valid) throw new Error(`${file} is not a version ${SNAPSHOT_VERSION} snapshot written by --save`);
+  return { takenAt: String(data.takenAt), pages: new Map(Object.entries(urls)) };
+}
+
+/**
+ * Writes `pages` as a snapshot. URLs of the previous snapshot that this sitemap
+ * lacks are carried over with their old lastmod: when Notion fails, the sitemap
+ * still answers 200, only without the articles, and without this the next
+ * healthy run would resend every article as new.
+ */
+async function writeSnapshot(file, pages, previous) {
+  const urls = Object.fromEntries(pages);
+  for (const [url, lastmod] of previous?.pages ?? []) {
+    if (!pages.has(url)) urls[url] = lastmod;
+  }
+  const snapshot = { version: SNAPSHOT_VERSION, sitemap: SITEMAP_URL, takenAt: new Date().toISOString(), urls };
+  await writeFile(file, `${JSON.stringify(snapshot, null, 2)}\n`);
+  console.log(`Saved a snapshot of ${Object.keys(urls).length} URL(s) to ${file}`);
+}
+
+function selectUrls(pages, { all, since, previous }) {
+  if (all) return [...pages.keys()];
+
+  if (since) {
+    const undated = [...pages.values()].filter((lastmod) => lastmod === null).length;
+    if (undated > 0) console.warn(`  ${undated} URL(s) have no <lastmod> and were left out`);
+    return [...pages]
+      .filter(([, lastmod]) => lastmod !== null && new Date(lastmod) >= since)
+      .map(([url]) => url);
+  }
+
+  const chosen = [];
+  for (const [url, lastmod] of pages) {
+    if (!previous.pages.has(url)) {
+      console.log(`  new: ${url}`);
+      chosen.push(url);
+    } else if (previous.pages.get(url) !== lastmod) {
+      console.log(`  changed: ${url} (lastmod ${previous.pages.get(url)} -> ${lastmod})`);
+      chosen.push(url);
+    }
+  }
+  const gone = [...previous.pages.keys()].filter((url) => !pages.has(url)).length;
+  if (gone > 0) {
+    console.log(`  ${gone} URL(s) from the snapshot are not in the sitemap: not sent, kept in the next snapshot`);
+  }
+  return chosen;
 }
 
 /** True when the live key file answers 200 with exactly the key. */
@@ -243,15 +336,28 @@ async function main(argv) {
 
   const key = await readKey();
   const keyLocation = `${ORIGIN}/${key}.txt`;
+  // Read before the sitemap, so a bad snapshot fails fast.
+  const previous = options.previous ? await readSnapshot(options.previous) : undefined;
 
   const entries = await loadSitemap();
   console.log(`Sitemap ${SITEMAP_URL}: ${entries.length} URL(s)`);
+  const pages = pagesOnHost(entries);
 
-  const urls = selectUrls(entries, options);
-  const scope = options.all ? "--all" : `lastmod on/after ${options.since.toISOString()}`;
+  /** Writes the --save snapshot; called only on the way to exit code 0. */
+  const save = async () => {
+    if (options.save) await writeSnapshot(options.save, pages, previous);
+  };
+
+  const urls = selectUrls(pages, { ...options, previous });
+  const scope = options.all
+    ? "--all"
+    : options.since
+      ? `lastmod on/after ${options.since.toISOString()}`
+      : `new or changed since the snapshot taken ${previous.takenAt}`;
   console.log(`Selected ${urls.length} URL(s) (${scope})`);
   if (urls.length === 0) {
     console.log("Nothing to submit.");
+    await save();
     return 0;
   }
 
@@ -267,6 +373,7 @@ async function main(argv) {
     for (const payload of batches) {
       console.log(`Dry run, not sent. POST ${ENDPOINT}\n${JSON.stringify(payload, null, 2)}`);
     }
+    await save();
     return 0;
   }
 
@@ -281,7 +388,9 @@ async function main(argv) {
     console.log(`POST ${ENDPOINT} with ${payload.urlList.length} URL(s)`);
     ok = (await submit(payload)) && ok;
   }
-  return ok ? 0 : 1;
+  if (!ok) return 1;
+  await save();
+  return 0;
 }
 
 try {

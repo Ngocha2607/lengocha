@@ -80,23 +80,38 @@ by hand. Google does not take part; it reads `/sitemap.xml`.
   on `lengocha.vercel.app`, checks the key file is live, and POSTs the list to
   `https://api.indexnow.org/indexnow`. 200 and 202 count as success; anything
   else exits non-zero.
-- **Workflow:** `.github/workflows/indexnow.yml` runs it after every successful
-  Vercel deploy to the `Production` environment and daily at 01:17 UTC, each
-  time sending URLs whose `lastmod` is in the last 2 days. The daily run is what
-  catches Notion posts, which go live without a deploy. A post is only sent if
-  its Notion date is within those 2 days; for a back-dated one, use `--since`.
-  No secrets, `contents: read` only.
+- **Only what changed:** IndexNow asks for changed URLs only, never the same
+  unchanged URL again. Each successful workflow run saves the sitemap it saw
+  (every URL and its `lastmod`) as an `indexnow-state` artifact. The next run
+  finds the last successful run through the GitHub API, downloads that snapshot
+  and sends only URLs that are **new or whose `lastmod` moved**. With no
+  snapshot to compare with, it sends `lastmod` from the last 24 hours instead.
+- **Honest `lastmod`:** home and the window pages carry when their **copy** last
+  changed, from `PAGE_UPDATED_AT` in `src/lib/sections.ts`, not the deploy time.
+  So a deploy that changes no copy sends nothing. **When you change a page's
+  copy, bump its entry there.** Home carries the newest entry. The Writing list
+  carries the newer of its entry and the newest post. Articles carry their
+  Notion date, so a new post is sent once it appears, but an edit to a
+  published post is not sent unless its date changes.
+- **Workflow:** `.github/workflows/indexnow.yml` runs after every successful
+  Vercel deploy to the `Production` environment, daily at 01:17 UTC (that run
+  catches Notion posts, which go live without a deploy) and by hand. Its
+  permissions are `contents: read` and `actions: read`, with no secrets.
 
 By hand:
 
 ```bash
 npm run indexnow -- --all --dry-run          # print the payload, send nothing
 npm run indexnow -- --since 2026-11-28       # lastmod on/after a date
-npm run indexnow -- --all                    # every URL in the sitemap
+npm run indexnow -- --all --save last.json   # every URL, and save a snapshot
+npm run indexnow -- --previous last.json     # only what changed since that snapshot
 
-gh workflow run indexnow.yml                 # the same from GitHub: last 2 days
+gh workflow run indexnow.yml                 # the same from GitHub: what changed
 gh workflow run indexnow.yml -f all=true     # ... or every URL
 ```
+
+If a run ever fails on a broken snapshot, run it once with `all=true`. That run
+does not read a snapshot and saves a fresh one.
 
 Submissions show up in Bing Webmaster Tools under _IndexNow_. GitHub turns off
 scheduled workflows in a repository with no activity for 60 days; re-enable it
