@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { EN_DECISIONS } from "@/i18n/en";
 import { useLocale } from "@/i18n/LocaleProvider";
 import type {
@@ -10,6 +10,7 @@ import type {
   HighlightCopy,
 } from "@/i18n/types";
 import { cn } from "@/lib/utils";
+import { WindowLink } from "./WindowLink";
 
 /**
  * Body of the "Leadership & Technical Decisions" window — the chrome comes from
@@ -27,11 +28,16 @@ import { cn } from "@/lib/utils";
  *
  * The two groups mirror the CV's own two sections — LEADERSHIP and TECHNICAL
  * DECISIONS — and carry its Vietnamese text VERBATIM, on request
- * (the CV's source is `cv/content.vi.json`). The option lists, most
- * consequence lists and the fourth decision (a stub the CV cut for space) have
- * no CV counterpart; that wording is our own Vietnamese rendering of the
- * portfolio content this window used to carry in English. A third group of six
- * working practices was removed with the rename — it is in git history.
+ * (the CV's source is `cv/content.vi.json`). The option lists and most
+ * consequence lists have no CV counterpart; that wording is our own Vietnamese
+ * rendering of the portfolio content this window used to carry in English.
+ * The two cloud-migration decisions are not on the CV at all: they are taken
+ * from the published AWS -> CMC Cloud article (see the note above them). A
+ * third group of six working practices was removed with the rename — it is in
+ * git history.
+ *
+ * An entry whose article covers it ends with a link to that article
+ * (`WRITE_UPS`), which opens it in the Writing window.
  *
  * The English is `EN_DECISIONS` in src/i18n/en.ts, with the same ids, picked
  * by locale.
@@ -148,7 +154,75 @@ const DECISIONS: readonly Decision[] = [
       "Đánh đổi: team chủ động toàn bộ việc phát triển và bảo trì editor, đổi lại giảm phụ thuộc nhà cung cấp và kiểm soát tốt hơn chi phí dài hạn.",
     ],
   },
+  // The two below are NOT on the CV. Every sentence is taken from the
+  // published article "Chuyển hạ tầng từ AWS sang CMC Cloud mà không thuê
+  // thêm máy" (its TL;DR, "Vì sao phải chuyển", "Ở nhờ máy của phòng kế
+  // toán", "Ba điều kế hoạch chưa biết", "Kết quả", "Những chỗ tôi sẽ làm
+  // khác" and "Còn nợ"), condensed, with no figure the article does not
+  // state. The article also says the technical lead approved the decision
+  // points, which the entries keep.
+  {
+    kind: "decision",
+    id: "d-cloud-host",
+    status: "Shipped",
+    year: "2026",
+    title: "Ở nhờ máy sẵn có thay vì thuê máy riêng cho dev và GitLab",
+    upshot:
+      "Chi phí AWS của dev và GitLab về gần 0 mà không thuê thêm máy; đổi lại phải cách ly chặt để không làm chậm hệ thống kế toán.",
+    context:
+      "Dev và GitLab chạy trên hai máy EC2 riêng ở AWS, trong khi một máy CMC đang chạy hệ thống của phòng kế toán còn dư: CPU cao nhất mỗi ngày chỉ 2–7%. Phương án rẻ nhất cũng rủi ro nhất: dev làm hệ thống kế toán chậm thì phòng kế toán chịu.",
+    options: [
+      "VM riêng cho GitLab, như bản kế hoạch đầu của tôi, vì lo GitLab tranh cổng và chạy job build cạnh hệ thống kế toán",
+      "Ở chung máy CMC sẵn có, với giới hạn tài nguyên cứng cho từng hệ thống",
+    ],
+    chosen: 1,
+    decision:
+      "Bản kế hoạch thứ hai đưa GitLab về chung máy với dev: tách cổng cho web và Git SSH, runner chạy một job một lúc; các điểm quyết định do trưởng nhóm kỹ thuật duyệt. Trước khi cài gì, tôi thống nhất với đội vận hành năm nguyên tắc: mỗi hệ thống một user riêng không có sudo; giới hạn cứng RAM, CPU, I/O; thiếu RAM thì GitLab bị tắt trước, rồi dev, hệ thống kế toán sau cùng; Docker rootless cài vào thư mục riêng; việc nặng phải báo trước. Số đo RAM 14 ngày cho thấy đỉnh thật chỉ khoảng 60% mức định xin, nên tôi xin bớt 20%.",
+    consequences: [
+      "Chi phí AWS của dev và GitLab về gần 0 từ 29/10; phía CMC không thuê thêm máy.",
+      "Hai tuần theo dõi dev: không lần nào hết RAM, phòng kế toán không phản ánh hệ thống chậm.",
+      "Đánh đổi: ở chung máy thì tiết kiệm nhưng dồn rủi ro. Thứ tự ưu tiên RAM bảo vệ hệ thống chính, còn phương án cho lúc chính máy đó hỏng thì vẫn đang làm.",
+    ],
+  },
+  {
+    kind: "decision",
+    id: "d-econtract-db",
+    status: "Shipped",
+    year: "2026",
+    title: "Đưa database e-contract về MySQL 8.4 cạnh app thay vì nâng cấp Aurora",
+    upshot:
+      "Cắt gần hết hoá đơn AWS của database này; production chỉ gián đoạn khoảng 2,5 phút.",
+    context:
+      "Database production của dịch vụ hợp đồng điện tử nằm trên một cluster Aurora còn chạy MySQL 5.7 đã hết hỗ trợ. Phần lớn hoá đơn của account AWS chứa nó là phí Extended Support, tăng giá từ 01/12/2026. App đã chạy trên CMC, chỉ database còn ở AWS.",
+    options: [
+      "Nâng Aurora lên MySQL 8: bỏ được phí Extended Support nhưng phải lên máy lớn hơn, ước chỉ cắt được một phần hoá đơn",
+      "Chuyển về MySQL 8.4 trong Docker, cạnh app trên máy CMC sẵn có",
+    ],
+    chosen: 1,
+    decision:
+      "Tôi chọn hướng thứ hai: database chỉ còn nhận kết nối nội bộ, backup hằng ngày giữ 14 bản. Buổi chuyển chạy lúc 04:30, vì thống kê 60 ngày cho thấy khung 23:00–07:00 gần như không có giao dịch.",
+    consequences: [
+      "Gián đoạn khoảng 2,5 phút; 7/7 bảng khớp số dòng lẫn checksum.",
+      "Account chứa Aurora giảm mạnh từ tháng 11, từ tháng 12 gần 0.",
+      "Chỗ tôi sẽ làm khác: lệnh rollback chưa từng chạy thử trên production. Đường lùi chưa chạy thử vẫn là giả định.",
+    ],
+  },
 ];
+
+/**
+ * Entries that have a write-up in the Writing window, by id. Kept out of the
+ * copy because a slug is the same in both languages (an article has one URL,
+ * the Vietnamese one). Only entries whose article actually covers them:
+ * h-metrics, h-mentor and d-ttfb have none, and get no link rather than a
+ * loosely related one.
+ */
+const WRITE_UPS: Readonly<Record<string, string>> = {
+  "h-standards": "so-tay-appsec-cho-frontend-gitleaks-trivy-semgrep",
+  "d-monorepo": "ban-lms-theo-module-kien-truc-plugin-trong-monorepo-next-js",
+  "d-editor": "khi-editor-tinh-tien-theo-so-hoc-vien-tu-dung-tiptap-thay-tinymce",
+  "d-cloud-host": "chuyen-ha-tang-tu-aws-sang-cmc-cloud-ma-khong-thue-them-may",
+  "d-econtract-db": "chuyen-ha-tang-tu-aws-sang-cmc-cloud-ma-khong-thue-them-may",
+};
 
 /** The chip text, exactly as the CV prints each state. */
 const STATUS_LABEL: Record<DecisionStatus, string> = {
@@ -159,6 +233,8 @@ const STATUS_LABEL: Record<DecisionStatus, string> = {
 
 const VI_COPY: DecisionsCopy = {
   statusLabels: STATUS_LABEL,
+  writeUpLabel: "Đọc bài viết",
+  backLabel: "Quay lại",
   highlights: HIGHLIGHTS,
   decisions: DECISIONS,
 };
@@ -214,15 +290,50 @@ const STATUS_TONE: Record<DecisionStatus, string> = {
 };
 
 /**
+ * The way out to an entry's article: a real link to `/writing/<slug>` whose
+ * plain click opens the Writing window instead of leaving the desktop, the
+ * same as a project card. On the English desktop it says the article is in
+ * Vietnamese, because it is.
+ */
+function WriteUpLink({
+  slug,
+  label,
+  onOpenWriting,
+}: {
+  slug: string;
+  label: string;
+  onOpenWriting: (slug: string) => void;
+}) {
+  return (
+    <WindowLink
+      href={`/writing/${slug}`}
+      onOpen={() => onOpenWriting(slug)}
+      className={cn(
+        "font-sans mt-6 inline-flex items-center gap-1 rounded-full border border-black/15 px-3 py-[5px] text-[12px] leading-[16px] font-medium text-black",
+        "transition-colors hover:border-black/30 hover:bg-black/[0.04] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black/50",
+      )}
+    >
+      {label}
+      <span aria-hidden="true" className="text-black/45">
+        ↗
+      </span>
+    </WindowLink>
+  );
+}
+
+/**
  * One entry at full length. An h2, not the h1 it used to be: the window's own
  * title is the page's H1 on /decisions, and a page gets exactly one.
  */
 function Detail({
   entry,
   statusLabels,
+  writeUp,
 }: {
   entry: Entry;
   statusLabels: Record<DecisionStatus, string>;
+  /** The link to the entry's article, when it has one. */
+  writeUp: ReactNode;
 }) {
   if (entry.kind === "highlight") {
     return (
@@ -234,6 +345,7 @@ function Detail({
           {entry.title}
         </h2>
         <p className={cn(BODY_CLASS, "mt-4")}>{entry.detail}</p>
+        {writeUp}
       </article>
     );
   }
@@ -289,16 +401,52 @@ function Detail({
           </li>
         ))}
       </ul>
+      {writeUp}
     </article>
   );
 }
 
-export function DecisionsWindow() {
+interface DecisionsWindowProps {
+  /** Opens the Writing window on a given article. */
+  onOpenWriting: (slug: string) => void;
+}
+
+export function DecisionsWindow({ onOpenWriting }: DecisionsWindowProps) {
   const copy = useLocale() === "en" ? EN_DECISIONS : VI_COPY;
   const groups = groupsOf(copy);
   const all: readonly Entry[] = groups.flatMap((g) => g.items);
   const [selectedId, setSelectedId] = useState(all[0].id);
   const selected = all.find((e) => e.id === selectedId) ?? all[0];
+  /**
+   * Below 700px there is room for one pane, so the list and the entry take
+   * turns, the way a notes app works on a phone: picking an entry shows it,
+   * Back shows the list again. This used to be the list alone with the pane
+   * hidden, so on a phone a tap only highlighted a row and the context,
+   * options and consequences of every entry could not be reached at all.
+   * From 700px both panes show and this flag changes nothing.
+   */
+  const [showEntry, setShowEntry] = useState(false);
+  const paneRef = useRef<HTMLElement>(null);
+  const backRef = useRef<HTMLButtonElement>(null);
+  const rowRefs = useRef(new Map<string, HTMLButtonElement>());
+
+  const openEntry = (id: string) => {
+    setSelectedId(id);
+    setShowEntry(true);
+    // A new entry starts at its top, not wherever the last one was scrolled.
+    paneRef.current?.scrollTo({ top: 0 });
+    // On a phone the row that was tapped is about to disappear, so focus moves
+    // to Back, the first thing in the pane. From 700px the row stays and keeps
+    // focus: Back is display:none there and cannot take it.
+    requestAnimationFrame(() => {
+      if (backRef.current?.offsetParent) backRef.current.focus();
+    });
+  };
+
+  const backToList = () => {
+    setShowEntry(false);
+    requestAnimationFrame(() => rowRefs.current.get(selected.id)?.focus());
+  };
 
   return (
     // `calc(100% - 44px)`: WindowFrame keeps its 44px title bar INSIDE the scroll
@@ -307,12 +455,14 @@ export function DecisionsWindow() {
     // the window would scroll by exactly that much. Subtracting it lets the two
     // panes own their own scrolling instead.
     <div data-no-drag className="flex h-[calc(100%-44px)] w-full">
-      {/* List. Below 700px the detail pane would have nothing left, so the list
-          takes the whole window and the pane is hidden — the same fallback a
-          notes app makes on a phone. */}
+      {/* List. Below 700px it takes the whole window until an entry is open
+          (see `showEntry`). */}
       <nav
         aria-label="Leadership and technical decisions"
-        className="portos-scroll w-full shrink-0 border-black/10 min-[700px]:w-[250px] min-[700px]:border-r"
+        className={cn(
+          "portos-scroll w-full shrink-0 border-black/10 min-[700px]:block min-[700px]:w-[250px] min-[700px]:border-r",
+          showEntry && "max-[699px]:hidden",
+        )}
       >
         {groups.map((group) => (
           <div key={group.label}>
@@ -322,9 +472,13 @@ export function DecisionsWindow() {
               return (
                 <button
                   key={item.id}
+                  ref={(node) => {
+                    if (node) rowRefs.current.set(item.id, node);
+                    else rowRefs.current.delete(item.id);
+                  }}
                   type="button"
                   aria-current={active ? "true" : undefined}
-                  onClick={() => setSelectedId(item.id)}
+                  onClick={() => openEntry(item.id)}
                   className={cn(
                     "mx-2 flex w-[calc(100%-16px)] cursor-pointer flex-col items-start gap-[3px] rounded-[6px] px-2 py-2 text-left transition-colors",
                     active ? "bg-black/[0.07]" : "hover:bg-black/[0.035]",
@@ -344,20 +498,57 @@ export function DecisionsWindow() {
             })}
           </div>
         ))}
-        <div className="h-4" />
+        {/* On a phone the window is full screen and the dock floats over its
+            bottom ~90px, still taking taps. 112px of run-out lets the last
+            row scroll clear of it: without it, with eight entries, the last
+            one sat under the dock at full scroll and could not be tapped. */}
+        <div className="h-4 max-[699px]:h-28" />
       </nav>
 
       {/* Detail pane — `min-w-0` so a long unbroken string cannot widen the flex
           item past its share and push the list off. */}
       {/* Every entry is rendered and all but the selected one `hidden`, rather
-          than only the selected one existing. Same screen, but /decisions now
-          carries all six write-ups in its server HTML, not just the first. */}
-      <section className="portos-scroll hidden min-w-0 flex-1 px-6 py-6 min-[700px]:block">
-        {all.map((entry) => (
-          <div key={entry.id} hidden={entry.id !== selected.id}>
-            <Detail entry={entry} statusLabels={copy.statusLabels} />
-          </div>
-        ))}
+          than only the selected one existing. Same screen, but /decisions
+          carries every write-up in its server HTML, not just the first. */}
+      <section
+        ref={paneRef}
+        className={cn(
+          "portos-scroll min-w-0 flex-1 px-6 py-6 min-[700px]:block",
+          showEntry ? "max-[699px]:block" : "max-[699px]:hidden",
+          // A phone's narrower gutter, so the text column is not squeezed, and
+          // the same dock run-out as the list, so the write-up link at the
+          // end of an entry can be scrolled clear of the dock.
+          "max-[699px]:px-5 max-[699px]:pt-3 max-[699px]:pb-28",
+        )}
+      >
+        <button
+          ref={backRef}
+          type="button"
+          onClick={backToList}
+          className={cn(
+            "font-sans -ml-2 mb-3 flex items-center gap-1 rounded-[6px] px-2 py-[6px] text-[13px] leading-[18px] font-medium text-black/70",
+            "hover:bg-black/[0.05] focus-visible:outline-2 focus-visible:outline-black/50 min-[700px]:hidden",
+          )}
+        >
+          <span aria-hidden="true">‹</span>
+          {copy.backLabel}
+        </button>
+        {all.map((entry) => {
+          const slug = WRITE_UPS[entry.id];
+          return (
+            <div key={entry.id} hidden={entry.id !== selected.id}>
+              <Detail
+                entry={entry}
+                statusLabels={copy.statusLabels}
+                writeUp={
+                  slug ? (
+                    <WriteUpLink slug={slug} label={copy.writeUpLabel} onOpenWriting={onOpenWriting} />
+                  ) : null
+                }
+              />
+            </div>
+          );
+        })}
       </section>
     </div>
   );

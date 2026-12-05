@@ -48,6 +48,18 @@ const nextConfig: NextConfig = {
         destination: "/Le-Ngoc-Ha-Senior-Frontend-Engineer-EN.pdf",
         permanent: true,
       },
+      /**
+       * An article has one URL, the Vietnamese /writing/<slug>, and nothing on
+       * the site links to an English twin. But /en/writing exists, so
+       * /en/writing/<slug> is the URL a reader of the English site guesses
+       * or edits their way to, and it used to 404. Sends them to the article.
+       * `:slug` matches one segment, so /en/writing itself is untouched.
+       */
+      {
+        source: "/en/writing/:slug",
+        destination: "/writing/:slug",
+        permanent: true,
+      },
     ];
   },
 

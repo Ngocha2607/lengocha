@@ -48,13 +48,13 @@ export const EN_META: MetaCopy = {
     experience:
       "Lê Ngọc Hà's experience: Frontend Tech Lead at SAPP Academy (Payoo POS on NestJS, AWS to CMC Cloud move), Tweet World Travel, Minastik.",
     projects:
-      "Projects by Lê Ngọc Hà: SAPP Academy's LMS and operations system; Tweet World Travel's admin platform, B2B website and newsletter; EVN Hanoi modules.",
+      "Projects by Lê Ngọc Hà: Payoo POS, a move from AWS to CMC Cloud, SAPP Academy LMS and operations; Tweet World Travel admin platform, B2B site, newsletter.",
     contact:
       "Contact Lê Ngọc Hà by email, GitHub or LinkedIn. Available for remote work, currently in Hanoi, Vietnam (UTC+7).",
     resume:
       "Lê Ngọc Hà's CV: read it in the browser or download the PDF.",
     decisions:
-      "How Lê Ngọc Hà leads a team and makes technical decisions: leading with data, engineering standards, mentoring, a monorepo and an in-house Tiptap editor.",
+      "How Lê Ngọc Hà leads a team and makes technical decisions: leading with data, engineering standards, mentoring, a monorepo, a Tiptap editor and a move off AWS.",
     gallery:
       "Screenshots of six projects by Lê Ngọc Hà: LMS Platform, Operations, Subscriber Platform, Website B2B, Newsletter System and EVN Hanoi.",
   },
@@ -201,9 +201,22 @@ export const EN_EXPERIENCE: readonly RoleCopy[] = [
 
 /** VI: PROJECTS in ProjectsWindow.tsx. Titles, tags and alt text are already English. */
 export const EN_PROJECTS: Record<ProjectId, ProjectCopy> = {
+  payoo: {
+    period: "2026",
+    description:
+      "Backend for in-store POS payments: create, cancel and look up orders, IPN, a reconciliation cron, HubSpot and SAP sync; 174 test cases.",
+    cover: { figure: "174 test cases", caption: "IPN · reconciliation · HubSpot · SAP" },
+  },
+  cloud: {
+    period: "2026",
+    description:
+      "Dev server (16 NestJS apps), GitLab, a production database; 7 weeks, no extra machines rented, the production database down for about 2.5 minutes.",
+    cover: { figure: "AWS → CMC", caption: "7 weeks · ~2.5 min downtime" },
+  },
   lms: {
     period: "2025 — Present",
-    description: "Online learning management system; technical lead for the frontend.",
+    description:
+      "Online learning management system; technical lead for the frontend. Next.js 12 → 14 App Router, page load 15.2s → 6.1s.",
   },
   ops: {
     period: "2025 — Present",
@@ -244,6 +257,8 @@ export const EN_DECISIONS: DecisionsCopy = {
     Held: "Measured, not shipped",
     Reverted: "Removed",
   },
+  writeUpLabel: "Read the write-up (in Vietnamese)",
+  backLabel: "Back",
   highlights: [
     {
       kind: "highlight",
@@ -342,6 +357,53 @@ export const EN_DECISIONS: DecisionsCopy = {
         "A variable licence cost became a fixed engineering cost, and monthly spending went down with it.",
         "The monorepo no longer loads TinyMCE anywhere.",
         "The trade-off: the team owns all development and maintenance of the editor; in return it depends less on a vendor and has better control of long-term cost.",
+      ],
+    },
+    // VI: the two entries taken from the AWS -> CMC Cloud article, not the CV.
+    {
+      kind: "decision",
+      id: "d-cloud-host",
+      status: "Shipped",
+      year: "2026",
+      title: "Sharing an existing machine instead of renting one for dev and GitLab",
+      upshot:
+        "AWS costs for dev and GitLab dropped to nearly 0 without renting extra machines; in return, both had to be strictly isolated so they could not slow the accounting system down.",
+      context:
+        "Dev and GitLab ran on two separate EC2 machines at AWS, while a CMC machine running the accounting department's system had capacity to spare: its daily peak CPU was only 2–7%. The cheapest option was also the riskiest: if dev slowed the accounting system down, the accounting department would pay for it.",
+      options: [
+        "A separate VM for GitLab, as my first plan proposed, out of concern that GitLab would compete for ports and run build jobs next to the accounting system",
+        "Share the existing CMC machine, with hard resource limits for each system",
+      ],
+      chosen: 1,
+      decision:
+        "The second plan put GitLab on the same machine as dev: separate ports for web and Git SSH, a runner that runs one job at a time; the technical lead approved the decision points. Before installing anything, I agreed five rules with the operations team: each system gets its own user with no sudo; hard limits on RAM, CPU and I/O; when RAM runs short, GitLab is stopped first, then dev, and the accounting system last; rootless Docker installed in its own directory; heavy jobs announced in advance. 14 days of RAM measurements showed the real peak at only about 60% of what I had planned to request, so I asked for 20% less.",
+      consequences: [
+        "AWS costs for dev and GitLab dropped to nearly 0 from 29/10; no extra machines were rented at CMC.",
+        "Two weeks of watching dev: RAM never ran out, and the accounting department reported no slowdown.",
+        "The trade-off: sharing a machine saves money but concentrates risk. The RAM priority order protects the main system, but the plan for when that machine itself fails is still in progress.",
+      ],
+    },
+    {
+      kind: "decision",
+      id: "d-econtract-db",
+      status: "Shipped",
+      year: "2026",
+      title: "Moving the e-contract database to MySQL 8.4 next to the app instead of upgrading Aurora",
+      upshot:
+        "Cut almost all of this database's AWS bill; production was down for only about 2.5 minutes.",
+      context:
+        "The e-contract service's production database sat on an Aurora cluster still running MySQL 5.7, which is out of support. Most of the bill for the AWS account holding it was the Extended Support fee, with a price increase from 01/12/2026. The app already ran on CMC; only the database was still at AWS.",
+      options: [
+        "Upgrade Aurora to MySQL 8: removes the Extended Support fee but needs a bigger machine, so it was estimated to cut only part of the bill",
+        "Move to MySQL 8.4 in Docker, next to the app on the existing CMC machine",
+      ],
+      chosen: 1,
+      decision:
+        "I chose the second option: the database only accepts internal connections, with daily backups and 14 kept. The cutover ran at 04:30, because 60 days of statistics showed almost no transactions between 23:00 and 07:00.",
+      consequences: [
+        "About 2.5 minutes of downtime; all 7 tables matched on row count and checksum.",
+        "The bill for the account holding Aurora fell sharply from November, and to nearly 0 from December.",
+        "What I would do differently: the rollback command was never rehearsed on production. A way back that has not been tried is still an assumption.",
       ],
     },
   ],

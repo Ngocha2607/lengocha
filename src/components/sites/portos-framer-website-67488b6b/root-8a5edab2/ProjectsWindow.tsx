@@ -5,7 +5,7 @@ import Image from "next/image";
 import { EN_PROJECTS } from "@/i18n/en";
 import { useLocale } from "@/i18n/LocaleProvider";
 import type { Locale } from "@/i18n/locale";
-import type { ProjectId } from "@/i18n/types";
+import type { ProjectCoverCopy, ProjectId } from "@/i18n/types";
 import { outboundLinkProps } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { PORTOS_ASSETS } from "@/types/portos";
@@ -37,6 +37,12 @@ export interface Project {
   /** Screenshot alt text, carried over from the portfolio verbatim. */
   alt: string;
   /**
+   * Drawn in the image slot when there is no screenshot to show: backend and
+   * infrastructure work has no UI of its own, and an internal payment
+   * system's screens are not ours to publish. See `ProjectCover`.
+   */
+  cover?: ProjectCoverCopy;
+  /**
    * Absent for work with nothing public to point at. Internal platforms link to
    * the write-up instead of a login screen — the portfolio's own convention.
    */
@@ -50,26 +56,56 @@ export interface Project {
 }
 
 /**
- * Six projects, newest first; screenshots are from the portfolio. Descriptions
+ * Eight projects, newest first; screenshots are from the portfolio. Descriptions
  * and tags started as a VERBATIM copy (Vietnamese) of the CV's SELECTED
- * PROJECTS, on request, and the two have since moved apart. The CV, now built
- * from `cv/content.vi.json`, adds the Payoo POS and AWS -> CMC Cloud projects
- * and drops Newsletter System for space; the B2B card here carries the
- * ~1.000 users/tháng figure, which the CV states in the Tweet World Travel
- * role instead. EVN has never been on the CV: its wording is our own
- * translation of the entry it used to hold.
+ * PROJECTS, on request, and the two have since moved apart:
+ *   - Payoo POS and AWS -> CMC Cloud (2026) are the CV's own two newest
+ *     entries, text and tags verbatim; the Payoo card adds the 174 test cases
+ *     the CV states in the SAPP role. Neither has a screenshot (a backend and a
+ *     migration), so both draw a `cover` instead.
+ *   - The LMS card adds the Next.js 12 -> 14 upgrade and the 15.2s -> 6.1s
+ *     page load, both from the CV's SAPP role, because the CV's one-line
+ *     project entry left the card with no result on it.
+ *   - The B2B card carries the ~1.000 users/tháng figure, which the CV states
+ *     in the Tweet World Travel role instead.
+ *   - The CV drops Newsletter System for space. EVN has never been on the CV:
+ *     its wording is our own translation of the entry it used to hold.
  *
- * Period and description are the only prose; their English is `EN_PROJECTS`
- * in src/i18n/en.ts, keyed by `id`. Use `projectsFor(locale)`.
+ * Period, description and cover are the only prose; their English is
+ * `EN_PROJECTS` in src/i18n/en.ts, keyed by `id`. Use `projectsFor(locale)`.
  */
-// Exported for `projectsFor`, which Spotlight uses to search the same six cards.
+// Exported for `projectsFor`, which Spotlight uses to search the same cards.
 export const PROJECTS: readonly Project[] = [
+  {
+    id: "payoo",
+    period: "2026",
+    title: "Payoo POS Payments · SAPP Academy",
+    description:
+      "Backend cho thanh toán POS tại quầy: tạo, hủy, tra cứu đơn, IPN, cron đối soát, đồng bộ HubSpot và SAP; 174 test case.",
+    tags: ["NestJS", "TypeORM", "PostgreSQL", "Kafka", "Jest"],
+    image: "",
+    alt: "",
+    cover: { figure: "174 test case", caption: "IPN · đối soát · HubSpot · SAP" },
+    // No write-up yet, so the card links nowhere rather than to a login page.
+  },
+  {
+    id: "cloud",
+    period: "2026",
+    title: "AWS → CMC Cloud Migration · SAPP Academy",
+    description:
+      "Server dev (16 app NestJS), GitLab, database production; 7 tuần, không thuê thêm máy, database production gián đoạn khoảng 2,5 phút.",
+    tags: ["Docker rootless", "GitLab", "MySQL 8.4", "Bash"],
+    image: "",
+    alt: "",
+    cover: { figure: "AWS → CMC", caption: "7 tuần · gián đoạn ~2,5 phút" },
+    writingSlug: "chuyen-ha-tang-tu-aws-sang-cmc-cloud-ma-khong-thue-them-may",
+  },
   {
     id: "lms",
     period: "2025 — Hiện tại",
     title: "LMS Platform · SAPP Academy",
     description:
-      "Hệ thống quản lý học tập trực tuyến; dẫn dắt kỹ thuật Frontend.",
+      "Hệ thống quản lý học tập trực tuyến; dẫn dắt kỹ thuật Frontend. Next.js 12 → 14 App Router, tải trang 15.2s → 6.1s.",
     tags: [
       "Next.js 14",
       "Monorepo",
@@ -161,7 +197,7 @@ export const PROJECTS: readonly Project[] = [
   },
 ];
 
-/** The six cards in a language: the Vietnamese prose swapped for the English. */
+/** The cards in a language: the Vietnamese prose swapped for the English. */
 export function projectsFor(locale: Locale): readonly Project[] {
   if (locale === "vi") return PROJECTS;
   return PROJECTS.map((project) => ({ ...project, ...EN_PROJECTS[project.id] }));
@@ -250,6 +286,50 @@ export function ProjectsToggle({ mode, onChange }: ProjectsToggleProps) {
   );
 }
 
+/**
+ * The image slot of a card with no screenshot: the project's headline figure
+ * on a dark panel, sized by the same SHOT_ASPECT box as every screenshot so
+ * the row stays level.
+ *
+ * Text rather than a generated picture, so it costs no request and switches
+ * language with the rest of the card. It is `aria-hidden`: the figure and the
+ * caption both repeat the card's description, which is what a screen reader
+ * gets, and an image slot that read out a second copy would only be noise.
+ * The faint grid is decoration of the same kind — it says "system", not any
+ * particular one.
+ */
+function ProjectCover({ cover, isList }: { cover: ProjectCoverCopy; isList: boolean }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "relative flex h-full w-full flex-col justify-end overflow-clip bg-[#16181d] text-white",
+        "transition-transform duration-300 ease-out group-hover:scale-[1.02]",
+        isList ? "p-8" : "p-5",
+      )}
+    >
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:24px_24px]" />
+      <div className="pointer-events-none absolute -top-1/3 -right-1/4 h-[140%] w-[80%] rounded-full bg-[radial-gradient(closest-side,rgba(120,140,255,0.22),transparent)]" />
+      <p
+        className={cn(
+          "font-display relative font-bold tracking-[-0.5px] whitespace-nowrap",
+          isList ? "text-[44px] leading-[48px]" : "text-[26px] leading-[30px]",
+        )}
+      >
+        {cover.figure}
+      </p>
+      <p
+        className={cn(
+          "font-sans relative mt-1 text-white/65",
+          isList ? "text-[15px] leading-[20px]" : "text-[12px] leading-[16px]",
+        )}
+      >
+        {cover.caption}
+      </p>
+    </div>
+  );
+}
+
 function ProjectCardBody({
   project,
   isList,
@@ -257,6 +337,7 @@ function ProjectCardBody({
   project: Project;
   isList: boolean;
 }) {
+  const screenshot = project.src || project.image;
   return (
     <>
       {/* `min-h-0` is load-bearing. This box is a flex item, so it carries
@@ -266,18 +347,22 @@ function ProjectCardBody({
           the six are flatter (Newsletter 2.061, EVN 2.093), which is exactly how
           this showed up: four cards at 192.53px and two at 196.31 / 193.16. */}
       <div className={cn("w-full min-h-0 overflow-clip", SHOT_ASPECT)}>
-        <Image
-          src={project.src || `${PORTOS_ASSETS}/images/${project.image}`}
-          alt={project.alt}
-          width={1913}
-          height={912}
-          sizes={
-            isList
-              ? "(min-width: 880px) 1112px, 100vw"
-              : "(min-width: 880px) 548px, 100vw"
-          }
-          className="h-full w-full rounded-none object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
-        />
+        {screenshot ? (
+          <Image
+            src={project.src || `${PORTOS_ASSETS}/images/${project.image}`}
+            alt={project.alt}
+            width={1913}
+            height={912}
+            sizes={
+              isList
+                ? "(min-width: 880px) 1112px, 100vw"
+                : "(min-width: 880px) 548px, 100vw"
+            }
+            className="h-full w-full rounded-none object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+          />
+        ) : project.cover ? (
+          <ProjectCover cover={project.cover} isList={isList} />
+        ) : null}
       </div>
 
       <p className="font-sans mt-3 text-[11px] leading-[15px] font-medium tracking-[0.14em] text-black/45">
@@ -328,8 +413,8 @@ interface ProjectsWindowProps {
  *
  * REDESIGNED ON REQUEST; this no longer matches the live site. The original is
  * twelve 194px cards of stock photography with a Masonry/Grid switch and no
- * interaction of any kind. This is six real projects at 404px (two-up) or 824px
- * (single), each linking out where there is something public to point at.
+ * interaction of any kind. This is eight real projects, three-up in Grid or one
+ * per row in List, each linking to its write-up where there is one.
  *
  * `data-no-drag` on every card is not optional: the window is draggable, and
  * without it a click that moves a pixel becomes a drag and the link never fires.
@@ -355,7 +440,7 @@ export function ProjectsWindow({ mode, onOpenWriting }: ProjectsWindowProps) {
                 : "grid-cols-1 min-[560px]:grid-cols-2 min-[880px]:grid-cols-3 min-[880px]:max-w-[var(--portos-content-max)]",
             )}
           >
-            {projects.map((project, index) => {
+            {projects.map((project) => {
               const shared =
                 "group flex w-full flex-col items-start text-left transition-opacity duration-200";
               const interactive = cn(shared, "cursor-pointer hover:opacity-95");
@@ -366,7 +451,7 @@ export function ProjectsWindow({ mode, onOpenWriting }: ProjectsWindowProps) {
                 const slug = project.writingSlug;
                 return (
                   <WindowLink
-                    key={index}
+                    key={project.id}
                     href={`/writing/${slug}`}
                     onOpen={() => onOpenWriting(slug)}
                     data-no-drag
@@ -377,9 +462,11 @@ export function ProjectsWindow({ mode, onOpenWriting }: ProjectsWindowProps) {
                 );
               }
 
+              // Keyed by id: two cards now have no image, so the filename the
+              // keys used to be would collide.
               return project.href ? (
                 <a
-                  key={project.image}
+                  key={project.id}
                   href={project.href}
                   target="_blank"
                   rel="noreferrer noopener"
@@ -390,7 +477,7 @@ export function ProjectsWindow({ mode, onOpenWriting }: ProjectsWindowProps) {
                   <ProjectCardBody project={project} isList={isList} />
                 </a>
               ) : (
-                <div key={project.image} data-no-drag className={shared}>
+                <div key={project.id} data-no-drag className={shared}>
                   <ProjectCardBody project={project} isList={isList} />
                 </div>
               );
