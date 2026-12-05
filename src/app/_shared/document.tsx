@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inspiration } from "next/font/google";
+import { Inspiration, Inter } from "next/font/google";
 import localFont from "next/font/local";
 import "../globals.css";
 import { Analytics } from "@vercel/analytics/next";
@@ -21,53 +21,65 @@ import { ASSET_ROOT } from "@/types/portos";
  * In a private `_shared` folder, so nothing here becomes a route.
  */
 
-// `next/font/local` statically analyses these calls at build time, so every `path`
-// must be a literal string — a template literal or shared constant will not resolve.
-
-/** SF Pro Display — used for the menu bar name, window titles and display headings. */
-const sfProDisplay = localFont({
-  variable: "--font-sf-display",
+/**
+ * Inter — every word on the site but the signature: body copy, labels, the
+ * menu bar, window titles, display headings and the pre-loader.
+ *
+ * It replaced six self-hosted SF Pro faces (2026-12-05), for two reasons:
+ *   - Weight. The three SF Pro Text files were 1.1–1.2MB each and the three
+ *     Display ones ~100KB: 3.75MB of fonts, all preloaded on every page, about
+ *     13x the page's JavaScript. On a throttled phone they were still
+ *     downloading at 21s and held the JS back to ~6s.
+ *   - Licence. Apple licenses SF Pro for mock-ups of interfaces on its own
+ *     platforms, not for embedding on a public website.
+ *
+ * One variable file per subset covers every weight the site uses (200 for the
+ * pre-loader kicker, 400, 500, 600, 700).
+ *
+ * The `opsz` axis is what stands in for the old Display/Text pair: with the
+ * browser's automatic optical sizing, text from ~20px up takes Inter's
+ * tighter display cut. Without it the 116px "Portfolio" and every heading ran
+ * visibly wider than SF Pro Display; with it they land within a few pixels.
+ * It costs 81KB across the three files, which buys back the original look.
+ *
+ * Vietnamese needs THREE subsets, measured: `vietnamese` holds the stacked
+ * diacritics (ệ, ọ, ữ…), but ă, đ, ơ, ư are also in `latin-ext`, and Google's
+ * CSS declares latin-ext after vietnamese, so the browser takes those from
+ * latin-ext. Left out of `subsets` it still downloaded on every Vietnamese
+ * page, just late and unpreloaded, so those four letters swapped in after the
+ * rest of the text.
+ *
+ * Preloaded, with opsz: latin 73KB + vietnamese 15KB + latin-ext 134KB.
+ */
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin", "latin-ext", "vietnamese"],
+  axes: ["opsz"],
   display: "swap",
-  src: [
-    {
-      path: "../../../public/assets/fonts/SFProDisplay-Regular.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../../public/assets/fonts/SFProDisplay-Medium.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../../../public/assets/fonts/SFProDisplay-Bold.woff2",
-      weight: "700",
-      style: "normal",
-    },
-  ],
 });
 
-/** SF Pro Text — used for body copy, labels and the pre-loader kicker. */
-const sfProText = localFont({
-  variable: "--font-sf-text",
+/**
+ * Inter's own arrows, which none of Google's subsets carry: without this, → and
+ * ↗ fell through to the fallback chain, and on Windows that is Arial's long
+ * arrow and Segoe UI's — off-style in "15.2s → 6.1s" and the 26px "AWS → CMC"
+ * card cover. The file is a 3.4KB subset of the same Inter (wght and opsz
+ * axes) holding exactly U+2190–2193 and U+2197, fetched from the Google Fonts
+ * API with `text=←↑→↓↗`; Inter is OFL, licence in src/fonts/OFL.txt. Add an
+ * arrow the site starts using to the `text=` list and the range below.
+ *
+ * It sits FIRST in the font stack (globals.css), and the unicode-range is what
+ * makes that safe: for every other character the browser skips this face
+ * without downloading it. `adjustFontFallback: false` matters for the same
+ * reason — the generated fallback face would carry no unicode-range and so
+ * would catch every character ahead of Inter.
+ */
+const interArrows = localFont({
+  src: "../../fonts/inter-arrows.woff2",
+  variable: "--font-inter-arrows",
+  weight: "100 900",
   display: "swap",
-  src: [
-    {
-      path: "../../../public/assets/fonts/SFProText-Thin.woff2",
-      weight: "200",
-      style: "normal",
-    },
-    {
-      path: "../../../public/assets/fonts/SFProText-Regular.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../../public/assets/fonts/SFProText-Semibold.woff2",
-      weight: "600",
-      style: "normal",
-    },
-  ],
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+2190-2193, U+2197" }],
 });
 
 /** Inspiration — the handwritten "Hà" signature inside the About window. */
@@ -140,7 +152,7 @@ export function SiteDocument({ locale, children }: { locale: Locale; children: R
     // Search engines and screen readers both pick their language from this.
     <html
       lang={HTML_LANG[locale]}
-      className={`${sfProDisplay.variable} ${sfProText.variable} ${inspiration.variable} h-full antialiased`}
+      className={`${inter.variable} ${interArrows.variable} ${inspiration.variable} h-full antialiased`}
     >
       <body className="min-h-full">
         {children}

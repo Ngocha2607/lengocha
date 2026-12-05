@@ -192,9 +192,12 @@ export function DesktopIntro({ isPageHeading, onOpen }: DesktopIntroProps) {
             )}
           />
         </button>
+        {/* 13px, not the 14px it was set at in SF Pro Display: Inter runs about
+            5% wider, and at 14px "Lê Ngọc Hà — Senior Frontend Engineer" broke
+            onto a second line in the 300px widget. */}
         <Heading
           id="desktop-intro-title"
-          className="font-display min-w-0 text-[14px] leading-[19px] font-bold tracking-[-0.2px]"
+          className="font-display min-w-0 text-[13px] leading-[18px] font-bold tracking-[-0.2px]"
         >
           {SITE_TITLE}
         </Heading>

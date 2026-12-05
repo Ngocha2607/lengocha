@@ -137,7 +137,7 @@ src/
   lib/              # cn(), Notion client, Notion-blocks-to-HTML, analytics, CV paths
   types/portos.ts   # Shared types and the ASSET_ROOT path constant
 public/
-  assets/           # Served at /assets: images/ fonts/ seo/
+  assets/           # Served at /assets: images/ seo/
 ```
 
 The long `sites/<site-key>/<page-key>/` folder under `src/components` is a

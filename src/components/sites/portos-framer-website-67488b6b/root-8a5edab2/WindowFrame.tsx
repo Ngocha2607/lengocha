@@ -15,7 +15,12 @@ interface WindowFrameProps {
   top: number;
   /** Rendered at the right edge of the title bar (the Projects Masonry/Grid toggle). */
   titleBarAccessory?: React.ReactNode;
-  /** The About window is the one window whose title uses Inter, not SF Pro Display. */
+  /**
+   * The About window is the one window whose title is set larger and grey
+   * (16px, #86868b): on the template it was the one title in Inter while the
+   * rest were SF Pro Display. The whole site is Inter now; the size and
+   * colour are what is left of the difference.
+   */
   titleFont?: "sf" | "inter";
   /**
    * `h1` for the window that is the page — the front window, whose URL is in

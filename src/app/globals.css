@@ -7,8 +7,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sf-text), -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-sf-display), -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter-arrows), var(--font-inter), -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-arrows), var(--font-inter), -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
   --font-signature: var(--font-signature), cursive;
   --font-mono: ui-monospace, SFMono-Regular, monospace;
   --font-heading: var(--font-display);
@@ -232,7 +232,7 @@
  * whole window into horizontal scrolling.
  */
 .desk-prose {
-  font-family: var(--font-sf-text), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-inter-arrows), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   font-size: 13px;
   line-height: 21px;
   color: rgb(0 0 0 / 0.78);
@@ -256,7 +256,7 @@
 .desk-prose h2,
 .desk-prose h3,
 .desk-prose h4 {
-  font-family: var(--font-sf-display), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-inter-arrows), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: -0.01em;
   color: rgb(0 0 0);
