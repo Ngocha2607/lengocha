@@ -4,18 +4,18 @@ Every English string on the English pages, grouped by page, for review without r
 
 - **Source of truth:** `src/i18n/en.ts` (pages) and `src/data/writing-en.ts` (article titles and summaries). This file is generated from them; edit those files, not this one.
 - **Vietnamese originals** stay in the component that shows them; each section below names it.
-- **Rules:** plain English, short sentences, active voice. Every number, unit and before → after as in the Vietnamese; only the number *format* changes ("~1.000" → "~1,000", "2,5" → "2.5"). No claim, adjective or result the Vietnamese does not make. No hype words. Headline title "Fullstack Developer"; current role "Frontend Tech Lead at SAPP Academy". Nothing says or implies fluent or native English.
+- **Rules:** plain English, short sentences, active voice. Every number, unit and before → after as in the Vietnamese; only the number *format* changes ("~1.000" → "~1,000", "2,5" → "2.5"). No claim, adjective or result the Vietnamese does not make. No hype words. Headline title "Senior Frontend Engineer"; current role "Frontend Tech Lead at SAPP Academy". Nothing says or implies fluent or native English.
 - **Only English-page additions:** labels saying which content is still Vietnamese ("In Vietnamese" on articles), and the contact email subject says it came from the English page.
 
 ## Page titles and meta descriptions
 
-Titles are the window titles and are the same in both languages: “Lê Ngọc Hà — Fullstack Developer” (home), “About — Lê Ngọc Hà”, “Experience — Lê Ngọc Hà”, “Projects — Lê Ngọc Hà”, “Writing — Lê Ngọc Hà”, “Contact — Lê Ngọc Hà”, “Resume — Lê Ngọc Hà”, “Leadership & Technical Decisions — Lê Ngọc Hà”, “Gallery — Lê Ngọc Hà”.
+Titles are the window titles and are the same in both languages: “Lê Ngọc Hà — Senior Frontend Engineer” (home), “About — Lê Ngọc Hà”, “Experience — Lê Ngọc Hà”, “Projects — Lê Ngọc Hà”, “Writing — Lê Ngọc Hà”, “Contact — Lê Ngọc Hà”, “Resume — Lê Ngọc Hà”, “Leadership & Technical Decisions — Lê Ngọc Hà”, “Gallery — Lê Ngọc Hà”.
 
 | Page | Meta description (characters) |
 |---|---|
-| `/en` | Fullstack Developer, Frontend Tech Lead at SAPP Academy: React, Next.js, TypeScript on the frontend; NestJS and cloud on the backend. Explore it like a Mac. (156) |
-| `/en/about` | Fullstack Developer and Frontend Tech Lead at SAPP Academy. Almost 5 years building EdTech and TravelTech web systems with React, Next.js, NestJS and cloud. (156) |
-| `/en/experience` | Lê Ngọc Hà's Fullstack experience: Frontend Tech Lead at SAPP Academy (Payoo POS on NestJS, AWS to CMC Cloud move), Tweet World Travel, Minastik. (145) |
+| `/en` | Senior Frontend Engineer, Frontend Tech Lead at SAPP Academy: React, Next.js, TypeScript; NestJS and cloud on the backend. Explore it like a Mac. (145) |
+| `/en/about` | Senior Frontend Engineer and Frontend Tech Lead at SAPP Academy. Over 5 years building EdTech and TravelTech web systems with React, Next.js, NestJS and cloud. (159) |
+| `/en/experience` | Lê Ngọc Hà's experience: Frontend Tech Lead at SAPP Academy (Payoo POS on NestJS, AWS to CMC Cloud move), Tweet World Travel, Minastik. (135) |
 | `/en/projects` | Projects by Lê Ngọc Hà: SAPP Academy's LMS and operations system; Tweet World Travel's admin platform, B2B website and newsletter; EVN Hanoi modules. (149) |
 | `/en/contact` | Contact Lê Ngọc Hà by email, GitHub or LinkedIn. Available for remote work, currently in Hanoi, Vietnam (UTC+7). (112) |
 | `/en/resume` | Lê Ngọc Hà's CV: read it in the browser or download the PDF. (60) |
@@ -33,10 +33,11 @@ Vietnamese originals: `SITE_DESCRIPTION` in `src/lib/site.ts`, `SECTION_PAGES` i
 
 Vietnamese original: `DesktopIntro.tsx`.
 
-- Heading (H1): “Lê Ngọc Hà — Fullstack Developer”
-- Line: “Frontend Tech Lead at SAPP Academy. React, Next.js and TypeScript on the frontend; NestJS and cloud on the backend.”
+- Heading (H1): “Lê Ngọc Hà — Senior Frontend Engineer”
+- Line: “Frontend Tech Lead at SAPP Academy, over 5 years of web work. React, Next.js and TypeScript; NestJS and cloud on the backend.”
+- Highlights (label “Highlights”), figure over label: “15.2s → 6.1s” LMS page load · “100%” MRs reviewed · “5” juniors mentored
 - Close button label: “Close the introduction”
-- Links label: “Sections”; links: About, Experience, Projects, Writing, Contact
+- Links label: “Sections”; links: Resume (filled, first), About, Experience, Projects, Decisions, Writing, Contact
 
 ## About — /en/about
 
@@ -45,14 +46,14 @@ Vietnamese originals: `AboutWindow.tsx` (greeting, paragraphs, counters), `About
 ### Intro
 
 - Greeting: “Hi, I'm Hà.”
-- Paragraph 1: “Fullstack Developer, currently Frontend Tech Lead at SAPP Academy. Almost 5 years building web systems for EdTech and TravelTech, from React/Next.js interfaces to NestJS and Spring Boot backends and cloud infrastructure.”
+- Paragraph 1: “Senior Frontend Engineer, currently Frontend Tech Lead at SAPP Academy. Over 5 years building web systems for EdTech and TravelTech, from React/Next.js interfaces to NestJS and Spring Boot backends and cloud infrastructure.”
 - Paragraph 2: “Strongest on the frontend: monorepo architecture, performance and engineering process for the team. At SAPP I also work on the backend and infrastructure: I integrated the Payoo POS payment gateway on NestJS, and I led the move of the dev servers, GitLab and the production database from AWS to CMC Cloud without renting extra machines.”
 
 ### Counters
 
 | Label | Value |
 |---|---|
-| • Experience | 5 years |
+| • Experience | 5+ years |
 | • Page load time cut | 60% |
 | • Juniors mentored | 5 |
 | • Productivity gain | 30% |
@@ -86,7 +87,7 @@ Vietnamese original: `ROLES` in `ExperienceWindow.tsx`.
 - Designed a monorepo with pnpm Workspace + Turborepo, brought 4 frontends into it and standardised the shared packages.
 - Owned the backend integration of the Payoo POS payment gateway on NestJS (ops, payment-service, background-job-service): create, cancel and look up orders, IPN handling, a reconciliation cron, HubSpot and SAP sync, 174 test cases.
 - Led the move of the dev server (16 NestJS apps), GitLab and the e-contract production database from AWS to CMC Cloud in 7 weeks, without renting extra machines; the production database was down for only about 2.5 minutes.
-- Upgraded the LMS from Next.js 12 → 14 App Router and optimised performance: page load time down 60% (15.2s → 6.1s), Lighthouse 29 → 65+.
+- Upgraded the LMS from Next.js 12 → 14 App Router and optimised performance: page load time down 60% (15.2s → 6.1s), Lighthouse 29 → 65.
 - Replaced a commercial editor with Tiptap, built as a shared private package, which reduced vendor dependence and licence costs.
 - Added Gitleaks, Trivy, Semgrep and OWASP ZAP to CI/CD and built an AI Workflow: productivity up 30%, ~10 hours/week saved.
 
@@ -142,7 +143,7 @@ Vietnamese original: `ContactWindow.tsx`. The heading (“Let's talk”), field 
 
 ## Resume — /en/resume
 
-The window text (“Résumé”, “Mobile browsers cannot display a PDF inline. Open it in a new tab or save it.”, “Open ↗”, “Download ↓”) is English on both sites. On `/en/resume` the window shows the English CV, `Le-Ngoc-Ha-Fullstack-Developer-EN.pdf`. The CV's text is not in `src/i18n/en.ts`: it is in `cv/content.en.json`, which `npm run cv:build` turns into the PDF (see `cv/README.md`).
+The window text (“Résumé”, “Mobile browsers cannot display a PDF inline. Open it in a new tab or save it.”, “Open ↗”, “Download ↓”) is English on both sites. On `/en/resume` the window shows the English CV, `Le-Ngoc-Ha-Senior-Frontend-Engineer-EN.pdf`. The CV's text is not in `src/i18n/en.ts`: it is in `cv/content.en.json`, which `npm run cv:build` turns into the PDF (see `cv/README.md`).
 
 ## Leadership & Technical Decisions — /en/decisions
 

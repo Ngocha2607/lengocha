@@ -24,7 +24,7 @@ import type {
  *     is "2.5" — the same values.
  *   - No claim, adjective or result that the Vietnamese does not make. No hype
  *     words (passionate, rockstar, seamless, cutting-edge, leverage).
- *   - Headline title "Fullstack Developer"; current role "Frontend Tech Lead
+ *   - Headline title "Senior Frontend Engineer"; current role "Frontend Tech Lead
  *     at SAPP Academy".
  *   - Nothing may say or imply fluent or native English.
  *
@@ -40,13 +40,13 @@ import type {
 export const EN_META: MetaCopy = {
   // VI: SITE_DESCRIPTION in lib/site.ts.
   siteDescription:
-    "Fullstack Developer, Frontend Tech Lead at SAPP Academy: React, Next.js, TypeScript on the frontend; NestJS and cloud on the backend. Explore it like a Mac.",
+    "Senior Frontend Engineer, Frontend Tech Lead at SAPP Academy: React, Next.js, TypeScript; NestJS and cloud on the backend. Explore it like a Mac.",
   // VI: SECTION_PAGES in lib/sections.ts.
   sections: {
     about:
-      "Fullstack Developer and Frontend Tech Lead at SAPP Academy. Almost 5 years building EdTech and TravelTech web systems with React, Next.js, NestJS and cloud.",
+      "Senior Frontend Engineer and Frontend Tech Lead at SAPP Academy. Over 5 years building EdTech and TravelTech web systems with React, Next.js, NestJS and cloud.",
     experience:
-      "Lê Ngọc Hà's Fullstack experience: Frontend Tech Lead at SAPP Academy (Payoo POS on NestJS, AWS to CMC Cloud move), Tweet World Travel, Minastik.",
+      "Lê Ngọc Hà's experience: Frontend Tech Lead at SAPP Academy (Payoo POS on NestJS, AWS to CMC Cloud move), Tweet World Travel, Minastik.",
     projects:
       "Projects by Lê Ngọc Hà: SAPP Academy's LMS and operations system; Tweet World Travel's admin platform, B2B website and newsletter; EVN Hanoi modules.",
     contact:
@@ -67,11 +67,17 @@ export const EN_MENU_BAR: MenuBarCopy = {
   languageLabel: "Language",
 };
 
-/** VI: DesktopIntro.tsx. The H1 ("Lê Ngọc Hà — Fullstack Developer") is the same. */
+/** VI: DesktopIntro.tsx. The H1 ("Lê Ngọc Hà — Senior Frontend Engineer") is the same. */
 export const EN_DESKTOP_INTRO: DesktopIntroCopy = {
   closeLabel: "Close the introduction",
   tagline:
-    "Frontend Tech Lead at SAPP Academy. React, Next.js and TypeScript on the frontend; NestJS and cloud on the backend.",
+    "Frontend Tech Lead at SAPP Academy, over 5 years of web work. React, Next.js and TypeScript; NestJS and cloud on the backend.",
+  proof: [
+    { value: "15.2s → 6.1s", label: "LMS page load" },
+    { value: "100%", label: "MRs reviewed" },
+    { value: "5", label: "juniors mentored" },
+  ],
+  proofLabel: "Highlights",
   navLabel: "Sections",
 };
 
@@ -82,11 +88,11 @@ export const EN_DESKTOP_INTRO: DesktopIntroCopy = {
 export const EN_ABOUT: AboutCopy = {
   greeting: "Hi, I'm Hà.",
   paragraphs: [
-    "Fullstack Developer, currently Frontend Tech Lead at SAPP Academy. Almost 5 years building web systems for EdTech and TravelTech, from React/Next.js interfaces to NestJS and Spring Boot backends and cloud infrastructure.",
+    "Senior Frontend Engineer, currently Frontend Tech Lead at SAPP Academy. Over 5 years building web systems for EdTech and TravelTech, from React/Next.js interfaces to NestJS and Spring Boot backends and cloud infrastructure.",
     "Strongest on the frontend: monorepo architecture, performance and engineering process for the team. At SAPP I also work on the backend and infrastructure: I integrated the Payoo POS payment gateway on NestJS, and I led the move of the dev servers, GitLab and the production database from AWS to CMC Cloud without renting extra machines.",
   ],
   counters: [
-    { label: "• Experience", value: "5 years", target: 5, suffix: " years" },
+    { label: "• Experience", value: "5+ years", target: 5, suffix: "+ years" },
     { label: "• Page load time cut", value: "60%", target: 60, suffix: "%" },
     { label: "• Juniors mentored", value: "5", target: 5, suffix: "" },
     { label: "• Productivity gain", value: "30%", target: 30, suffix: "%" },
@@ -145,7 +151,7 @@ export const EN_EXPERIENCE: readonly RoleCopy[] = [
       "Designed a monorepo with pnpm Workspace + Turborepo, brought 4 frontends into it and standardised the shared packages.",
       "Owned the backend integration of the Payoo POS payment gateway on NestJS (ops, payment-service, background-job-service): create, cancel and look up orders, IPN handling, a reconciliation cron, HubSpot and SAP sync, 174 test cases.",
       "Led the move of the dev server (16 NestJS apps), GitLab and the e-contract production database from AWS to CMC Cloud in 7 weeks, without renting extra machines; the production database was down for only about 2.5 minutes.",
-      "Upgraded the LMS from Next.js 12 → 14 App Router and optimised performance: page load time down 60% (15.2s → 6.1s), Lighthouse 29 → 65+.",
+      "Upgraded the LMS from Next.js 12 → 14 App Router and optimised performance: page load time down 60% (15.2s → 6.1s), Lighthouse 29 → 65.",
       "Replaced a commercial editor with Tiptap, built as a shared private package, which reduced vendor dependence and licence costs.",
       "Added Gitleaks, Trivy, Semgrep and OWASP ZAP to CI/CD and built an AI Workflow: productivity up 30%, ~10 hours/week saved.",
     ],

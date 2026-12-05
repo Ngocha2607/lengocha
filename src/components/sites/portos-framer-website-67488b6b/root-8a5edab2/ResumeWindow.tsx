@@ -13,7 +13,7 @@ import { CV_PDF } from "@/lib/cv";
 const VIEWER_HINT = "#view=FitH";
 
 /** The window's own text (title, buttons) is English in both languages. */
-const VIEWER_TITLE = "Lê Ngọc Hà · Fullstack Developer · CV";
+const VIEWER_TITLE = "Lê Ngọc Hà · Senior Frontend Engineer · CV";
 
 /**
  * `cv_download` for a click on either link to the PDF: "Download" saves it,

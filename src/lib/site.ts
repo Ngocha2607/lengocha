@@ -12,14 +12,23 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://lengocha.ve
 export const SITE_NAME = "Lê Ngọc Hà";
 
 /**
- * The home page's <title>, H1 and social-card title. "Fullstack Developer" is
- * the owner's headline title as of 2026-11-26, and the About and Experience
- * windows (and their meta descriptions in lib/sections.ts) use the same
- * framing since 2026-11-27. "Frontend Tech Lead" remains the real job title
- * at SAPP Academy and is stated alongside it, never replaced by it. The CV
- * PDFs behind the Resume window (built from cv/) use the same headline.
+ * The home page's <title>, H1 and social-card title. "Senior Frontend
+ * Engineer" is the owner's headline title as of 2026-12-05, and the About
+ * window, the JSON-LD `jobTitle` and the CV PDFs behind the Resume window
+ * (built from cv/) use the same headline. "Frontend Tech Lead" remains the
+ * real job title at SAPP Academy and is stated alongside it, never replaced
+ * by it.
+ *
+ * It was "Fullstack Developer" from 2026-11-26. That was reversed on purpose:
+ * it is not the title the owner holds, the About copy itself says the
+ * frontend is the strongest area, and in the Vietnamese salary data the
+ * Fullstack label pays no more than Frontend at 5–8 years while dropping the
+ * "Senior" signal. The backend and infrastructure work at SAPP (Payoo POS,
+ * AWS -> CMC Cloud) stays in the copy as range, not as the headline.
+ * Tweet World Travel's "Fullstack Developer" is that job's real title and
+ * stays as it is.
  */
-export const SITE_TITLE = "Lê Ngọc Hà — Fullstack Developer";
+export const SITE_TITLE = "Lê Ngọc Hà — Senior Frontend Engineer";
 
 /**
  * The home page's meta description, at most 160 characters — the length search
@@ -27,7 +36,7 @@ export const SITE_TITLE = "Lê Ngọc Hà — Fullstack Developer";
  * Frontend first, then backend and cloud, then the current role.
  */
 export const SITE_DESCRIPTION =
-  "Fullstack Developer, Frontend Tech Lead tại SAPP Academy: frontend React, Next.js, TypeScript; backend NestJS và cloud. Khám phá portfolio như một chiếc Mac.";
+  "Senior Frontend Engineer, Frontend Tech Lead tại SAPP Academy: React, Next.js, TypeScript; backend NestJS và cloud. Khám phá portfolio như một chiếc Mac.";
 
 /**
  * Every page falls back to this 1200x630 card when it has no image of its own:
@@ -40,10 +49,11 @@ export const SITE_DESCRIPTION =
  * Pro faces (both cover the Vietnamese glyphs it needs) and screenshotted at
  * exactly 1200x630. If you change the text, regenerate it the same way and
  * give the file a new name, so the scrapers' caches keyed on the old URL do
- * not keep serving the old card. It replaced `og-image.png`, a screenshot of
- * the template-era desktop.
+ * not keep serving the old card. It replaced `og-default.png` (the same card
+ * with the "Fullstack Developer" headline), which replaced `og-image.png`, a
+ * screenshot of the template-era desktop.
  */
-export const DEFAULT_OG_IMAGE = `${PORTOS_ASSETS}/seo/og-default.png`;
+export const DEFAULT_OG_IMAGE = `${PORTOS_ASSETS}/seo/og-senior-frontend.png`;
 
 /**
  * The same card with the size and alt text the meta tags should carry. Next
@@ -55,7 +65,7 @@ export const DEFAULT_OG_CARD = {
   url: DEFAULT_OG_IMAGE,
   width: 1200,
   height: 630,
-  alt: "Lê Ngọc Hà, Fullstack Developer: React, Next.js, TypeScript, NestJS, Cloud",
+  alt: "Lê Ngọc Hà, Senior Frontend Engineer: React, Next.js, TypeScript, NestJS, Cloud",
 } as const;
 
 /**
@@ -87,7 +97,7 @@ export function personJsonLd() {
     "@id": PERSON_ID,
     name: SITE_NAME,
     alternateName: "Le Ngoc Ha",
-    jobTitle: "Fullstack Developer",
+    jobTitle: "Senior Frontend Engineer",
     worksFor: {
       "@type": "Organization",
       name: "SAPP Academy",

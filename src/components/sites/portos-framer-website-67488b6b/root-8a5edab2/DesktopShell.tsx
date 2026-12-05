@@ -51,10 +51,11 @@ interface WindowDef {
 const STANDARD: WindowGeometry = { width: 864, height: 630 };
 
 /**
- * 12px-wide WebP of the wallpaper, inline at 84 bytes. Only ever visible to
+ * 12px-wide WebP of the wallpaper, inline at 84 bytes. Visible to
  * `prefers-reduced-motion` visitors, for whom the splash leaves after 200ms
- * rather than 2.6s — everyone else has the real bitmap long before the desktop
- * is uncovered. See the matching note in PreLoader.tsx.
+ * rather than 2.6s, and on a deep link, which has no splash at all, until the
+ * real bitmap lands. On the bare desktop everyone else has the real bitmap
+ * long before the desktop is uncovered. See the matching note in PreLoader.tsx.
  */
 const MOUNTAIN_BLUR =
   "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoMAAgAA8BgJbACdADSR0UAAAD+WmpGwRqyZyd3ic+8FcYoLYPKqBF+fBLzMr8HdnKl8rNhJKVsAAAA";
@@ -199,10 +200,10 @@ export function DesktopShell({
   const locale = useLocale();
   /**
    * The window a route boots with, and only until the visitor closes it. It is
-   * mounted while the pre-loader still covers the desktop (on the server, in
-   * fact), where the genie entrance would fly ABOVE the splash — its overlay
-   * outranks everything — so that one window skips the entrance. Reopening it
-   * later plays the genie as normal.
+   * rendered on the server and is on screen from the first paint (a deep link
+   * has no pre-loader), so an entrance would replay a window that is already
+   * there — that one window skips the genie, and About skips its counter roll.
+   * Reopening it later plays both as normal.
    */
   const [bootApp, setBootApp] = useState<PortosAppId | null>(initialApp);
   const [open, setOpen] = useState<PortosAppId[]>(() =>
@@ -368,7 +369,7 @@ export function DesktopShell({
   const renderBody = (app: PortosAppId) => {
     switch (app) {
       case "about":
-        return <AboutWindow />;
+        return <AboutWindow rollCounters={bootApp !== "about"} />;
       case "projects":
         return (
           <ProjectsWindow mode={projectsMode} onOpenWriting={openWriting} />
@@ -527,7 +528,12 @@ export function DesktopShell({
         />
       ) : null}
 
-      <PreLoader />
+      {/* Only on the bare desktop (`/`, `/en`). A deep link — /experience
+          from a CV, /en/resume from a job application — is someone who came
+          for that window, and the 3.6s splash used to sit in front of it on
+          every visit. The window is already in the server HTML, so without
+          the splash it is readable on the first paint. */}
+      {initialApp === null ? <PreLoader /> : null}
     </div>
   );
 }

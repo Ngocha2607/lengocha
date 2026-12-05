@@ -46,7 +46,7 @@ const ROLES: readonly Role[] = [
       "Thiết kế Monorepo với pnpm Workspace + Turborepo, hợp nhất 4 frontend và chuẩn hóa hệ thống package dùng chung.",
       "Phụ trách backend tích hợp cổng thanh toán Payoo POS trên NestJS (ops, payment-service, background-job-service): tạo, hủy, tra cứu đơn, xử lý IPN, cron đối soát, đồng bộ HubSpot và SAP, 174 test case.",
       "Dẫn dắt chuyển server dev (16 app NestJS), GitLab và database production hợp đồng điện tử từ AWS sang CMC Cloud trong 7 tuần, không thuê thêm máy; database production chỉ gián đoạn khoảng 2,5 phút.",
-      "Nâng cấp LMS từ Next.js 12 → 14 App Router và tối ưu hiệu năng: giảm 60% thời gian tải trang (15.2s → 6.1s), Lighthouse 29 → 65+.",
+      "Nâng cấp LMS từ Next.js 12 → 14 App Router và tối ưu hiệu năng: giảm 60% thời gian tải trang (15.2s → 6.1s), Lighthouse 29 → 65.",
       "Thay editor thương mại bằng Tiptap, xây dựng thành private package dùng chung, giảm phụ thuộc nhà cung cấp và chi phí license.",
       "Tích hợp Gitleaks, Trivy, Semgrep, OWASP ZAP vào CI/CD và xây dựng AI Workflow, tăng 30% năng suất, tiết kiệm ~10 giờ/tuần.",
     ],

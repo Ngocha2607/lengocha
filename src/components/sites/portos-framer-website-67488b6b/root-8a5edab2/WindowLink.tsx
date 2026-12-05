@@ -13,8 +13,9 @@ import type { ComponentProps, MouseEvent } from "react";
  * click, which opens the window without leaving the desktop.
  *
  * Why the click is intercepted rather than navigated: a router navigation
- * between two routes remounts the whole desktop and replays the pre-loader,
- * when all that should change is which window is open. The shell keeps the
+ * between two routes remounts the whole desktop (and, landing on the bare
+ * desktop, replays the pre-loader), when all that should change is which
+ * window is open. The shell keeps the
  * address bar in step itself (see DesktopShell).
  *
  * `prefetch={false}` because nothing ever navigates through these: in the App

@@ -4,8 +4,8 @@ The source of the two CV PDFs the site serves:
 
 | Language   | Content file      | Output                                       |
 | ---------- | ----------------- | -------------------------------------------- |
-| Vietnamese | `content.vi.json` | `public/Le-Ngoc-Ha-Fullstack-Developer.pdf`    |
-| English    | `content.en.json` | `public/Le-Ngoc-Ha-Fullstack-Developer-EN.pdf` |
+| Vietnamese | `content.vi.json` | `public/Le-Ngoc-Ha-Senior-Frontend-Engineer.pdf`    |
+| English    | `content.en.json` | `public/Le-Ngoc-Ha-Senior-Frontend-Engineer-EN.pdf` |
 
 The PDFs are build output, committed so the site can serve them as static files. Edit the
 content, rebuild, and commit the content file and the PDF together.

@@ -5,17 +5,18 @@ import type { Locale } from "@/i18n/locale";
  * output: the source is in `cv/` (content files, template, styles) and
  * `npm run cv:build` regenerates both — see cv/README.md.
  *
- * The CV's URL used to be /Le-Ngoc-Ha-Senior-Frontend-Developer.pdf, and that
- * link went out in job applications; next.config.ts redirects it to the
- * Vietnamese file here. Rename these and that redirect has to follow.
+ * The CV's earlier URLs (/Le-Ngoc-Ha-Senior-Frontend-Developer.pdf, then the
+ * /Le-Ngoc-Ha-Fullstack-Developer(-EN).pdf pair) went out in job applications;
+ * next.config.ts redirects each to the file here in the same language. Rename
+ * these and those redirects have to follow — add the old names, do not chain.
  */
 export const CV_PDF: Record<Locale, { href: string; filename: string }> = {
   vi: {
-    href: "/Le-Ngoc-Ha-Fullstack-Developer.pdf",
-    filename: "Le-Ngoc-Ha-Fullstack-Developer.pdf",
+    href: "/Le-Ngoc-Ha-Senior-Frontend-Engineer.pdf",
+    filename: "Le-Ngoc-Ha-Senior-Frontend-Engineer.pdf",
   },
   en: {
-    href: "/Le-Ngoc-Ha-Fullstack-Developer-EN.pdf",
-    filename: "Le-Ngoc-Ha-Fullstack-Developer-EN.pdf",
+    href: "/Le-Ngoc-Ha-Senior-Frontend-Engineer-EN.pdf",
+    filename: "Le-Ngoc-Ha-Senior-Frontend-Engineer-EN.pdf",
   },
 };
