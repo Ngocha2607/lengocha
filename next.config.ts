@@ -60,6 +60,17 @@ const nextConfig: NextConfig = {
         destination: "/writing/:slug",
         permanent: true,
       },
+      /**
+       * Every static asset moved from the template's generated prefix to
+       * /assets (see PORTOS_ASSETS in src/types/portos.ts). The old URLs are
+       * still out there: scrapers' cached og:image, image search, the old
+       * favicon in bookmarks. One hop to the same file at its new path.
+       */
+      {
+        source: "/sites/portos-framer-website-67488b6b/root-8a5edab2/:path*",
+        destination: "/assets/:path*",
+        permanent: true,
+      },
     ];
   },
 

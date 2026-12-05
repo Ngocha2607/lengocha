@@ -29,7 +29,7 @@ const OUT_DIR = path.join(CV_DIR, ".out");
 /** The portrait the About window uses; the CV crops it to a circle in cv.css. */
 const PORTRAIT = path.join(
   ROOT,
-  "public/sites/portos-framer-website-67488b6b/root-8a5edab2/images/Le_Ngoc_Ha.jpg",
+  "public/assets/images/Le_Ngoc_Ha.jpg",
 );
 
 const TARGETS = {

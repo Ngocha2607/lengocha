@@ -63,6 +63,6 @@ resort tighten the spacing in `cv.css` (the leading is `--body-lh`).
   `fonts/build-fonts.py`, which says why. All are under the SIL Open Font License
   (`fonts/OFL-*.txt`).
 - The photo is the portrait the About window uses
-  (`public/sites/.../images/Le_Ngoc_Ha.jpg`), cropped to a circle by `cv.css`.
+  (`public/assets/images/Le_Ngoc_Ha.jpg`), cropped to a circle by `cv.css`.
 
 Playwright and `qrcode` are devDependencies: they are never part of the site's bundle.

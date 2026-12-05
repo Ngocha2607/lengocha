@@ -23,7 +23,7 @@ to match any reference site.
 ## Tech Stack
 - **Framework:** Next.js 16 (App Router, React 19, TypeScript strict)
 - **UI:** shadcn/ui (Tailwind CSS v4, `cn()` utility), Base UI primitives
-- **Icons:** Lucide React, plus SVGs served from `public/sites/.../images/`
+- **Icons:** Lucide React, plus SVGs served from `public/assets/images/`
 - **Styling:** Tailwind CSS v4 with oklch design tokens
 - **Content:** Notion drives the Writing window via `@notionhq/client` — see `.env.example`
 - **Deployment:** Vercel
@@ -99,12 +99,18 @@ src/
   types/
     portos.ts       # Shared types and the PORTOS_ASSETS path constant
 public/
-  sites/portos-framer-website-67488b6b/root-8a5edab2/
+  assets/           # Served at /assets
     images/         # Wallpapers, dock and folder artwork
     fonts/          # Self-hosted SF Pro faces
     seo/            # Favicons, OG images, webmanifest
 ```
 
-The long `sites/<site-key>/<page-key>/` path is a leftover of how this project
-was generated. `PORTOS_ASSETS` in `src/types/portos.ts` is the single source of
-that prefix — asset URLs are built from it rather than written out by hand.
+The long `sites/<site-key>/<page-key>/` folder under `src/components` is a
+leftover of how this project was generated. It never reaches a URL or the
+client bundle, so it stays. The public assets used to sit under the same
+prefix, which put the template's name in og:image, the favicon and every image
+URL; they moved to `/assets`, and next.config.ts redirects the old prefix.
+`PORTOS_ASSETS` in `src/types/portos.ts` is the single source of the asset
+prefix — asset URLs are built from it rather than written out by hand. The
+one exception is `next/font/local` in `app/_shared/document.tsx`, which needs
+literal paths.
