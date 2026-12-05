@@ -28,7 +28,7 @@ type ExperienceEntry = TimelineEntryCopy;
 
 /**
  * Read down the left column, then down the right. Frontend first, then the
- * backend and infrastructure work that backs the Fullstack headline, then the
+ * backend and infrastructure work that gives the range beyond it, then the
  * cross-cutting skills.
  */
 const EXPERTISE: readonly string[] = [

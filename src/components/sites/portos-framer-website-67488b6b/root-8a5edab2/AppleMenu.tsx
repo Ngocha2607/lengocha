@@ -138,8 +138,8 @@ export function AppleMenu({ onOpen }: AppleMenuProps) {
             <div role="separator" className={SEPARATOR_CLASS} />
 
             {/* The one system-flavoured row that can honestly do what it says:
-                reloading replays the pre-loader, which is the closest thing this
-                desktop has to booting. */}
+                reloading boots the desktop again (with the pre-loader on the
+                bare desktop; a window's own URL boots straight into it). */}
             <Menu.Item
               className={ITEM_CLASS}
               onClick={() => window.location.reload()}

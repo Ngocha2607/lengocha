@@ -23,15 +23,33 @@ interface DesktopIntroProps {
 /** The Vietnamese copy. The English is `EN_DESKTOP_INTRO` in src/i18n/en.ts. */
 const VI_COPY: DesktopIntroCopy = {
   closeLabel: "Đóng phần giới thiệu",
-  tagline: "Frontend Tech Lead tại SAPP Academy. React, Next.js, TypeScript, backend NestJS và cloud.",
+  tagline:
+    "Frontend Tech Lead tại SAPP Academy, hơn 5 năm làm web. React, Next.js, TypeScript; backend NestJS và cloud.",
+  // Each one is in the Experience window and the CV: the LMS pass (15.2s →
+  // 6.1s), "review 100% Merge Request" at SAPP, and 2 + 3 juniors mentored at
+  // SAPP and Tweet World Travel (the About counter's 5).
+  proof: [
+    { value: "15.2s → 6.1s", label: "tải trang LMS" },
+    { value: "100%", label: "MR được review" },
+    { value: "5", label: "junior đã mentor" },
+  ],
+  proofLabel: "Điểm nổi bật",
   navLabel: "Các mục",
 };
 
-/** The sections the widget links to, in the order a first-time visitor wants them. */
-const LINKS: { app: SectionApp; label: string }[] = [
+/**
+ * The sections the widget links to, in the order a first-time visitor wants
+ * them. Resume leads and is the one filled pill: a recruiter's first question
+ * is the CV, and before this the only way to it from the desktop was an
+ * unlabelled dock icon. Decisions is here because it is the evidence of the
+ * "Lead" in the title, and no folder on the desktop opens it.
+ */
+const LINKS: { app: SectionApp; label: string; primary?: boolean }[] = [
+  { app: "resume", label: "Resume", primary: true },
   { app: "about", label: "About" },
   { app: "experience", label: "Experience" },
   { app: "projects", label: "Projects" },
+  { app: "decisions", label: "Decisions" },
   { app: "writing", label: "Writing" },
   { app: "contact", label: "Contact" },
 ];
@@ -93,7 +111,13 @@ function closeIntro(): void {
 
 /**
  * A small desktop widget that says who this is: name and title as the page's
- * H1, one line on the role and stack, and a link to each section.
+ * H1, one line on the role, years and stack, three facts from the CV, and a
+ * link to each section with the Resume first.
+ *
+ * It is the one place a recruiter skimming for thirty seconds is guaranteed to
+ * look, so it carries the level ("Senior", "Tech Lead", 5+ years) and the
+ * evidence rather than leaving both a window away. It stays 300px wide; the
+ * facts and the two extra links cost it about two lines of height.
  *
  * It exists for the visitors that see the server HTML and nothing else —
  * crawlers and AI agents that run no JavaScript. Before it, the home page said
@@ -109,8 +133,8 @@ function closeIntro(): void {
  *
  * The red light closes it, and that choice is remembered (see the store
  * above). Closing is the ONLY way it hides: it is never `display: none` on the
- * first render and never visually hidden, so the H1, the line and the five
- * links are always in the server HTML. Hiding it after hydration moves nothing
+ * first render and never visually hidden, so the H1, the line, the facts and
+ * the seven links are always in the server HTML. Hiding it after hydration moves nothing
  * else on the page, because neither placement lets its size affect any other
  * element (see DesktopShell), so it costs no layout shift.
  *
@@ -172,6 +196,25 @@ export function DesktopIntro({ isPageHeading, onOpen }: DesktopIntroProps) {
       <p className="font-sans mt-[6px] text-[12px] leading-[17px] text-white/80">
         {copy.tagline}
       </p>
+      {/* The three facts as three columns, figure over label, so each reads
+          as its own claim. A run-on line with dots between them wrapped at
+          300px and stranded a dot at the start of the second line. Each
+          column is as wide as its own text and the spare room goes between
+          them: equal thirds broke "MR được review" over two lines while the
+          first column had room to spare. */}
+      <ul
+        aria-label={copy.proofLabel}
+        className="font-sans mt-[10px] flex justify-between gap-x-2 border-t border-white/15 pt-[8px]"
+      >
+        {copy.proof.map((fact) => (
+          <li key={fact.label} className="flex flex-col whitespace-nowrap">
+            <span className="font-display text-[13px] leading-[17px] font-bold text-white tabular-nums">
+              {fact.value}
+            </span>
+            <span className="text-[10.5px] leading-[14px] text-white/80">{fact.label}</span>
+          </li>
+        ))}
+      </ul>
       <nav aria-label={copy.navLabel} className="mt-[10px]">
         <ul className="flex flex-wrap gap-[5px]">
           {LINKS.map((link) => (
@@ -180,8 +223,13 @@ export function DesktopIntro({ isPageHeading, onOpen }: DesktopIntroProps) {
                 href={pathForApp(link.app, locale) ?? "/"}
                 onOpen={() => onOpen(link.app)}
                 className={cn(
-                  "font-sans block rounded-full border border-white/25 px-[10px] py-[2px] text-[11px] leading-[16px] text-white/90",
-                  "transition-colors hover:border-white/50 hover:bg-white/15 focus-visible:bg-white/15 focus-visible:outline-none",
+                  "font-sans block rounded-full border px-[10px] py-[2px] text-[11px] leading-[16px] transition-colors",
+                  link.primary
+                    ? // Black on white, the reverse of the rest: 21:1, and the
+                      // one pill the eye lands on first. Its fill cannot also
+                      // mark focus, so focus gets a ring instead.
+                      "border-white bg-white font-semibold text-black hover:bg-white/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    : "border-white/25 text-white/90 hover:border-white/50 hover:bg-white/15 focus-visible:bg-white/15 focus-visible:outline-none",
                   // Tap-target ergonomics, as with the Writing window's pills.
                   "max-[809px]:px-3 max-[809px]:py-[6px] max-[809px]:text-[12px]",
                 )}

@@ -37,10 +37,25 @@ export interface MenuBarCopy {
   languageLabel: string;
 }
 
+export interface ProofFact {
+  /** The figure, as the CV states it. */
+  value: string;
+  /** What it measures, short enough for a third of a 300px widget. */
+  label: string;
+}
+
 export interface DesktopIntroCopy {
   closeLabel: string;
   /** The one line under the name and title. */
   tagline: string;
+  /**
+   * Three CV facts a recruiter would otherwise have to open a window for,
+   * drawn as a figure over a short label. Each must be a figure the
+   * Experience window and the CV already state.
+   */
+  proof: readonly [ProofFact, ProofFact, ProofFact];
+  /** Accessible name of the list of those facts. */
+  proofLabel: string;
   /** Accessible name of the row of section links. */
   navLabel: string;
 }

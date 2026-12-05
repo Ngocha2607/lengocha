@@ -59,13 +59,13 @@ export type ContentPage = "home" | SectionApp;
  * page's copy. The Resume window shows the CV, so its date follows cv/content.*.json.
  */
 export const PAGE_UPDATED_AT = {
-  home: "2026-11-27T12:34:11+07:00", // 78f08a8: the intro widget's English copy
-  about: "2026-11-27T15:56:48+07:00", // 80a7c76: intro trimmed in both languages
-  experience: "2026-11-27T14:22:08+07:00", // d610411: English copy edits
+  home: "2026-12-05T10:08:37+07:00", // Senior Frontend Engineer headline; intro widget facts + Resume link
+  about: "2026-12-05T10:08:37+07:00", // Senior Frontend Engineer headline; 5+ years
+  experience: "2026-12-05T10:08:37+07:00", // Lighthouse 29 → 65; meta description
   projects: "2026-11-27T12:34:11+07:00", // 78f08a8: English copy edits
   writing: "2026-11-27T16:00:33+07:00", // 2889d5f: English card for the AWS article
-  contact: "2026-11-27T14:22:08+07:00", // d610411: the CV link moved to the new PDFs
-  resume: "2026-11-27T15:44:02+07:00", // f3379b2: the CV's summary and project order
+  contact: "2026-12-05T10:08:37+07:00", // the CV link moved to the renamed PDFs
+  resume: "2026-12-05T10:08:37+07:00", // the CV's headline, 5+ years, Lighthouse 29 → 65
   decisions: "2026-11-27T14:22:08+07:00", // d610411: English copy edits
   gallery: "2026-11-27T12:29:45+07:00", // 78ae9f0: the English page was added
 } as const satisfies Record<ContentPage, string>;
@@ -99,17 +99,17 @@ export function pathForApp(app: PortosAppId, locale: Locale = "vi"): string | nu
  * src/i18n/en.ts (`EN_META.sections`); `sectionDescription` picks one.
  */
 export const SECTION_PAGES = {
-  // About and Experience restate the Fullstack copy of those two windows
+  // About and Experience restate the copy of those two windows
   // (AboutWindow's intro, ExperienceWindow's SAPP highlights); change together.
   about: {
     title: "About",
     description:
-      "Lê Ngọc Hà, Fullstack Developer, Frontend Tech Lead tại SAPP Academy: gần 5 năm làm web EdTech, TravelTech với React, Next.js, NestJS, Spring Boot và cloud.",
+      "Lê Ngọc Hà, Senior Frontend Engineer, Frontend Tech Lead tại SAPP Academy: hơn 5 năm làm web EdTech, TravelTech với React, Next.js, NestJS, Spring Boot, cloud.",
   },
   experience: {
     title: "Experience",
     description:
-      "Kinh nghiệm Fullstack của Lê Ngọc Hà: Frontend Tech Lead tại SAPP Academy (Payoo POS trên NestJS, chuyển AWS sang CMC Cloud), Tweet World Travel, Minastik.",
+      "Kinh nghiệm của Lê Ngọc Hà: Frontend Tech Lead tại SAPP Academy (Payoo POS trên NestJS, chuyển AWS sang CMC Cloud), Tweet World Travel, Minastik.",
   },
   projects: {
     title: "Projects",

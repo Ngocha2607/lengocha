@@ -42,10 +42,10 @@ interface WindowFrameProps {
   app?: PortosAppId;
   /**
    * Skips the unfold-from-the-dock entrance. Set for a window that boots open
-   * from a deep link: its mount happens WHILE the pre-loader still covers the
-   * desktop, and the genie's overlay (z 2147483000) is the one layer that would
-   * paint on top of the splash — a window skeleton flying over the lock screen.
-   * The window simply stands ready and is revealed when the splash exits.
+   * from a deep link: it is in the server HTML and on screen from the first
+   * paint (deep links have no pre-loader), so a genie would fold a window the
+   * visitor is already reading back into the dock and out again. The window
+   * simply stands ready.
    */
   skipEntrance?: boolean;
   onClose: () => void;

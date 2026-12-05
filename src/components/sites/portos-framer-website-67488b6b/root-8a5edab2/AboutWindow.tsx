@@ -31,7 +31,7 @@ interface RollingCounter extends AboutCounter {
  * the body copy around them.
  */
 const ABOUT_COUNTERS: RollingCounter[] = [
-  { label: "• Kinh nghiệm", value: "5 năm", target: 5, suffix: " năm" },
+  { label: "• Kinh nghiệm", value: "5+ năm", target: 5, suffix: "+ năm" },
   {
     label: "• Giảm thời gian tải trang",
     value: "60%",
@@ -43,16 +43,17 @@ const ABOUT_COUNTERS: RollingCounter[] = [
 ];
 
 /**
- * The owner's own Fullstack framing (2026-11-27), in Vietnamese: the headline
- * title is "Fullstack Developer", the current job title stays "Frontend Tech
- * Lead". Paragraph one says who and where, paragraph two what the strongest
- * area is and which backend/infrastructure work at SAPP backs the title. This
- * replaced the CV's PROFESSIONAL SUMMARY, which led with "Senior Frontend
- * Engineer". The meta descriptions for /about and /experience (lib/sections.ts)
+ * The owner's intro, in Vietnamese: the headline title is "Senior Frontend
+ * Engineer" (since 2026-12-05; it was "Fullstack Developer" from 2026-11-27,
+ * see SITE_TITLE in lib/site.ts for why it went back), and the current job
+ * title stays "Frontend Tech Lead". Paragraph one says who and where,
+ * paragraph two what the strongest area is and which backend/infrastructure
+ * work at SAPP gives the range beyond it. "Hơn 5 năm" counts from Minastik,
+ * 10/2021. The meta descriptions for /about and /experience (lib/sections.ts)
  * restate this copy; change them together.
  */
 const INTRO_PARAGRAPHS = [
-  "Fullstack Developer, hiện là Frontend Tech Lead tại SAPP Academy. Gần 5 năm xây dựng hệ thống web cho EdTech và TravelTech, từ giao diện React/Next.js tới backend NestJS, Spring Boot và hạ tầng cloud.",
+  "Senior Frontend Engineer, hiện là Frontend Tech Lead tại SAPP Academy. Hơn 5 năm xây dựng hệ thống web cho EdTech và TravelTech, từ giao diện React/Next.js tới backend NestJS, Spring Boot và hạ tầng cloud.",
   "Mạnh nhất ở frontend, với kiến trúc monorepo, tối ưu hiệu năng và quy trình kỹ thuật cho team. Ở SAPP tôi làm thêm phần backend và hạ tầng: tích hợp cổng thanh toán Payoo POS trên NestJS, và dẫn dắt đợt chuyển server dev, GitLab, database production từ AWS sang CMC Cloud mà không thuê thêm máy.",
 ];
 
@@ -126,17 +127,29 @@ function getReducedMotionServerSnapshot(): boolean {
  *     sits under the second counter, replacing a measured flush-right 155px;
  *   - the template's fourth block, "Tools I Use", is dropped entirely.
  */
-export function AboutWindow() {
+interface AboutWindowProps {
+  /**
+   * Whether the counters roll up from zero. False for the window /about boots
+   * with: it is in the server HTML with the settled figures and on screen from
+   * the first paint (deep links have no splash), so a roll would visibly drop
+   * "5+ năm" to "0+ năm" and count back up. Opening About from the desktop
+   * mounts it fresh and rolls as before.
+   */
+  rollCounters?: boolean;
+}
+
+export function AboutWindow({ rollCounters = true }: AboutWindowProps) {
   const copy = useLocale() === "en" ? EN_ABOUT : VI_COPY;
   const reduced = useSyncExternalStore(
     subscribeToReducedMotion,
     getReducedMotion,
     getReducedMotionServerSnapshot,
   );
+  const animate = rollCounters && !reduced;
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    if (reduced) return;
+    if (!animate) return;
     let frame = 0;
     let start: number | null = null;
 
@@ -150,14 +163,14 @@ export function AboutWindow() {
 
     frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);
-  }, [reduced]);
+  }, [animate]);
 
   // The settled figures until hydration. /about renders this window on the
   // server, and a crawler reading "0 năm" and "0%" there would be reading the
-  // first frame of an animation as fact. After hydration the roll plays as
-  // before — under the pre-loader, for a window the route booted with.
+  // first frame of an animation as fact. After hydration the roll plays only
+  // for a window opened from the desktop (see `rollCounters`).
   const hydrated = useHydrated();
-  const settled = !hydrated || reduced || progress >= 1;
+  const settled = !hydrated || !animate || progress >= 1;
 
   return (
     <div className="pt-[50px]">

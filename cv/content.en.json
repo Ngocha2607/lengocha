@@ -1,8 +1,8 @@
 {
   "lang": "en",
-  "documentTitle": "Lê Ngọc Hà · Fullstack Developer · CV",
+  "documentTitle": "Lê Ngọc Hà · Senior Frontend Engineer · CV",
   "name": "Lê Ngọc Hà",
-  "headline": "Fullstack Developer · Frontend Tech Lead at SAPP Academy",
+  "headline": "Senior Frontend Engineer · Frontend Tech Lead",
   "photoAlt": "Portrait of Lê Ngọc Hà",
   "footer": {
     "name": "Lê Ngọc Hà",
@@ -86,7 +86,7 @@
           "type": "text",
           "heading": "Professional Summary",
           "paragraphs": [
-            "Fullstack Developer, currently Frontend Tech Lead at SAPP Academy, with almost 5 years building web systems for EdTech and TravelTech. Strongest on the frontend (React, Next.js, TypeScript): monorepo architecture, performance, and engineering and security process for the team. On the backend and infrastructure side, I integrated the Payoo POS payment gateway on NestJS, built Spring Boot microservices, and led the move of the dev servers, GitLab and a production database from AWS to CMC Cloud."
+            "Senior Frontend Engineer, currently Frontend Tech Lead at SAPP Academy, with over 5 years building web systems for EdTech and TravelTech. Strongest on the frontend (React, Next.js, TypeScript): monorepo architecture, performance, and engineering and security process for the team. On the backend and infrastructure side, I integrated the Payoo POS payment gateway on NestJS, built Spring Boot microservices, and led the move of the dev servers, GitLab and a production database from AWS to CMC Cloud."
           ]
         },
         {
@@ -118,7 +118,7 @@
                 "Designed a monorepo with **pnpm Workspace + Turborepo**, brought 4 frontends into it and standardised the shared packages.",
                 "Owned the backend integration of the **Payoo POS payment gateway on NestJS** (ops, payment-service, background-job-service): create, cancel and look up orders, IPN handling, a reconciliation cron, HubSpot and SAP sync, **174 test cases**.",
                 "Led the move of the dev server (16 NestJS apps), GitLab and the e-contract production database from **AWS to CMC Cloud** in 7 weeks, without renting extra machines; the production database was down for only about **2.5 minutes**.",
-                "Upgraded the LMS from **Next.js 12 → 14 App Router** and optimised performance: **page load time down 60% (15.2s → 6.1s)**, Lighthouse **29 → 65+**.",
+                "Upgraded the LMS from **Next.js 12 → 14 App Router** and optimised performance: **page load time down 60% (15.2s → 6.1s)**, Lighthouse **29 → 65**.",
                 "Replaced a commercial editor with **Tiptap**, built as a shared private package, which reduced vendor dependence and licence costs.",
                 "Added **Gitleaks, Trivy, Semgrep and OWASP ZAP** to CI/CD and built an AI Workflow: **productivity up 30%**, **~10 hours/week** saved."
               ]

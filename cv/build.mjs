@@ -33,8 +33,8 @@ const PORTRAIT = path.join(
 );
 
 const TARGETS = {
-  vi: { content: "content.vi.json", pdf: "public/Le-Ngoc-Ha-Fullstack-Developer.pdf" },
-  en: { content: "content.en.json", pdf: "public/Le-Ngoc-Ha-Fullstack-Developer-EN.pdf" },
+  vi: { content: "content.vi.json", pdf: "public/Le-Ngoc-Ha-Senior-Frontend-Engineer.pdf" },
+  en: { content: "content.en.json", pdf: "public/Le-Ngoc-Ha-Senior-Frontend-Engineer-EN.pdf" },
 };
 
 /** PostScript names of the fonts in cv/fonts. Anything else in the PDF is a fallback. */
