@@ -45,9 +45,11 @@ export const SITE_DESCRIPTION =
  * every edge, so the crops LinkedIn and Facebook apply do not cut it.
  *
  * A committed PNG rather than a generated route: the card changes when the
- * headline does, which is rarely. It was composed as HTML in the site's own SF
- * Pro faces (both cover the Vietnamese glyphs it needs) and screenshotted at
- * exactly 1200x630. If you change the text, regenerate it the same way and
+ * headline does, which is rarely. It was composed as HTML in the SF Pro faces
+ * the site used at the time and screenshotted at exactly 1200x630; the site is
+ * Inter now and the card was not redrawn. A picture of text is not a font
+ * embed, but if you change the text, set the new card in Inter, regenerate it
+ * the same way and
  * give the file a new name, so the scrapers' caches keyed on the old URL do
  * not keep serving the old card. It replaced `og-default.png` (the same card
  * with the "Fullstack Developer" headline), which replaced `og-image.png`, a

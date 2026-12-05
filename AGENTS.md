@@ -25,6 +25,7 @@ to match any reference site.
 - **UI:** shadcn/ui (Tailwind CSS v4, `cn()` utility), Base UI primitives
 - **Icons:** Lucide React, plus SVGs served from `public/assets/images/`
 - **Styling:** Tailwind CSS v4 with oklch design tokens
+- **Fonts:** Inter (Google, via `next/font/google`, `opsz` + `wght` axes, latin + latin-ext + vietnamese) plus a 3.4KB Inter arrows subset in `src/fonts/`, and Inspiration for the signature. Set up and explained in `src/app/_shared/document.tsx`. It replaced self-hosted SF Pro, which was 3.75MB and not licensed for the web.
 - **Content:** Notion drives the Writing window via `@notionhq/client` — see `.env.example`
 - **Deployment:** Vercel
 
@@ -101,7 +102,6 @@ src/
 public/
   assets/           # Served at /assets
     images/         # Wallpapers, dock and folder artwork
-    fonts/          # Self-hosted SF Pro faces
     seo/            # Favicons, OG images, webmanifest
 ```
 
