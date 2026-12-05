@@ -16,10 +16,10 @@ Titles are the window titles and are the same in both languages: “Lê Ngọc H
 | `/en` | Senior Frontend Engineer, Frontend Tech Lead at SAPP Academy: React, Next.js, TypeScript; NestJS and cloud on the backend. Explore it like a Mac. (145) |
 | `/en/about` | Senior Frontend Engineer and Frontend Tech Lead at SAPP Academy. Over 5 years building EdTech and TravelTech web systems with React, Next.js, NestJS and cloud. (159) |
 | `/en/experience` | Lê Ngọc Hà's experience: Frontend Tech Lead at SAPP Academy (Payoo POS on NestJS, AWS to CMC Cloud move), Tweet World Travel, Minastik. (135) |
-| `/en/projects` | Projects by Lê Ngọc Hà: SAPP Academy's LMS and operations system; Tweet World Travel's admin platform, B2B website and newsletter; EVN Hanoi modules. (149) |
+| `/en/projects` | Projects by Lê Ngọc Hà: Payoo POS, a move from AWS to CMC Cloud, SAPP Academy LMS and operations; Tweet World Travel admin platform, B2B site, newsletter. (154) |
 | `/en/contact` | Contact Lê Ngọc Hà by email, GitHub or LinkedIn. Available for remote work, currently in Hanoi, Vietnam (UTC+7). (112) |
 | `/en/resume` | Lê Ngọc Hà's CV: read it in the browser or download the PDF. (60) |
-| `/en/decisions` | How Lê Ngọc Hà leads a team and makes technical decisions: leading with data, engineering standards, mentoring, a monorepo and an in-house Tiptap editor. (153) |
+| `/en/decisions` | How Lê Ngọc Hà leads a team and makes technical decisions: leading with data, engineering standards, mentoring, a monorepo, a Tiptap editor and a move off AWS. (159) |
 | `/en/gallery` | Screenshots of six projects by Lê Ngọc Hà: LMS Platform, Operations, Subscriber Platform, Website B2B, Newsletter System and EVN Hanoi. (135) |
 | `/en/writing` | Articles in Vietnamese about frontend work and my projects: SAPP LMS & OPS, TravelTech, monorepo architecture, an in-house editor, AppSec. (138) |
 
@@ -124,7 +124,9 @@ Vietnamese original: `PROJECTS` in `ProjectsWindow.tsx`. Titles, tags and image 
 
 | Card | Period | Description |
 |---|---|---|
-| LMS Platform · SAPP Academy | 2025 — Present | Online learning management system; technical lead for the frontend. |
+| Payoo POS Payments · SAPP Academy | 2026 | Backend for in-store POS payments: create, cancel and look up orders, IPN, a reconciliation cron, HubSpot and SAP sync; 174 test cases. Cover: “174 test cases” / “IPN · reconciliation · HubSpot · SAP”. |
+| AWS → CMC Cloud Migration · SAPP Academy | 2026 | Dev server (16 NestJS apps), GitLab, a production database; 7 weeks, no extra machines rented, the production database down for about 2.5 minutes. Cover: “AWS → CMC” / “7 weeks · ~2.5 min downtime”. |
+| LMS Platform · SAPP Academy | 2025 — Present | Online learning management system; technical lead for the frontend. Next.js 12 → 14 App Router, page load 15.2s → 6.1s. |
 | Operations · SAPP Academy | 2025 — Present | 18 operations modules: classes, grading, attendance. |
 | Subscriber Platform · Tweet World Travel | 2023 — 2025 | Management platform for a travel business. |
 | Website B2B · Tweet World Travel | 2023 — 2024 | Multilingual travel e-commerce platform serving ~1,000 users/month; page load 3.2s → 1.1s, Lighthouse 85. |
@@ -220,6 +222,44 @@ A cost that grew with the number of learners became a one-time engineering inves
 - A variable licence cost became a fixed engineering cost, and monthly spending went down with it.
 - The monorepo no longer loads TinyMCE anywhere.
 - The trade-off: the team owns all development and maintenance of the editor; in return it depends less on a vendor and has better control of long-term cost.
+
+The two decisions below are not on the CV. Their Vietnamese is condensed from the published article “Chuyển hạ tầng từ AWS sang CMC Cloud mà không thuê thêm máy”, and the English follows the Vietnamese.
+
+**Sharing an existing machine instead of renting one for dev and GitLab** — Shipped · 2026
+
+AWS costs for dev and GitLab dropped to nearly 0 without renting extra machines; in return, both had to be strictly isolated so they could not slow the accounting system down.
+
+*Context:* Dev and GitLab ran on two separate EC2 machines at AWS, while a CMC machine running the accounting department's system had capacity to spare: its daily peak CPU was only 2–7%. The cheapest option was also the riskiest: if dev slowed the accounting system down, the accounting department would pay for it.
+
+*Options:*
+- A separate VM for GitLab, as my first plan proposed, out of concern that GitLab would compete for ports and run build jobs next to the accounting system
+- → (chosen) Share the existing CMC machine, with hard resource limits for each system
+
+*Decision:* The second plan put GitLab on the same machine as dev: separate ports for web and Git SSH, a runner that runs one job at a time; the technical lead approved the decision points. Before installing anything, I agreed five rules with the operations team: each system gets its own user with no sudo; hard limits on RAM, CPU and I/O; when RAM runs short, GitLab is stopped first, then dev, and the accounting system last; rootless Docker installed in its own directory; heavy jobs announced in advance. 14 days of RAM measurements showed the real peak at only about 60% of what I had planned to request, so I asked for 20% less.
+
+*Consequences:*
+- AWS costs for dev and GitLab dropped to nearly 0 from 29/10; no extra machines were rented at CMC.
+- Two weeks of watching dev: RAM never ran out, and the accounting department reported no slowdown.
+- The trade-off: sharing a machine saves money but concentrates risk. The RAM priority order protects the main system, but the plan for when that machine itself fails is still in progress.
+
+**Moving the e-contract database to MySQL 8.4 next to the app instead of upgrading Aurora** — Shipped · 2026
+
+Cut almost all of this database's AWS bill; production was down for only about 2.5 minutes.
+
+*Context:* The e-contract service's production database sat on an Aurora cluster still running MySQL 5.7, which is out of support. Most of the bill for the AWS account holding it was the Extended Support fee, with a price increase from 01/12/2026. The app already ran on CMC; only the database was still at AWS.
+
+*Options:*
+- Upgrade Aurora to MySQL 8: removes the Extended Support fee but needs a bigger machine, so it was estimated to cut only part of the bill
+- → (chosen) Move to MySQL 8.4 in Docker, next to the app on the existing CMC machine
+
+*Decision:* I chose the second option: the database only accepts internal connections, with daily backups and 14 kept. The cutover ran at 04:30, because 60 days of statistics showed almost no transactions between 23:00 and 07:00.
+
+*Consequences:*
+- About 2.5 minutes of downtime; all 7 tables matched on row count and checksum.
+- The bill for the account holding Aurora fell sharply from November, and to nearly 0 from December.
+- What I would do differently: the rollback command was never rehearsed on production. A way back that has not been tried is still an assumption.
+
+Entries with an article end in a link, “Read the write-up (in Vietnamese)”: Setting engineering standards (the AppSec handbook), Merging 4 products (the plugin-architecture article), the Tiptap editor (its article) and both cloud decisions (the AWS → CMC Cloud article). Below 700px an entry replaces the list, with a “Back” button above it.
 
 ## Writing — /en/writing
 

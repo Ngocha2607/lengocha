@@ -400,7 +400,7 @@ export function DesktopShell({
       case "experience":
         return <ExperienceWindow />;
       case "decisions":
-        return <DecisionsWindow />;
+        return <DecisionsWindow onOpenWriting={openWriting} />;
     }
   };
 

@@ -62,11 +62,11 @@ export const PAGE_UPDATED_AT = {
   home: "2026-12-05T10:08:37+07:00", // Senior Frontend Engineer headline; intro widget facts + Resume link
   about: "2026-12-05T10:08:37+07:00", // Senior Frontend Engineer headline; 5+ years
   experience: "2026-12-05T10:08:37+07:00", // Lighthouse 29 → 65; meta description
-  projects: "2026-11-27T12:34:11+07:00", // 78f08a8: English copy edits
+  projects: "2026-12-05T13:39:08+07:00", // Payoo POS and AWS -> CMC Cloud cards; LMS card results
   writing: "2026-11-27T16:00:33+07:00", // 2889d5f: English card for the AWS article
   contact: "2026-12-05T10:08:37+07:00", // the CV link moved to the renamed PDFs
   resume: "2026-12-05T10:08:37+07:00", // the CV's headline, 5+ years, Lighthouse 29 → 65
-  decisions: "2026-11-27T14:22:08+07:00", // d610411: English copy edits
+  decisions: "2026-12-05T13:39:08+07:00", // two cloud-migration decisions; write-up links
   gallery: "2026-11-27T12:29:45+07:00", // 78ae9f0: the English page was added
 } as const satisfies Record<ContentPage, string>;
 
@@ -114,7 +114,7 @@ export const SECTION_PAGES = {
   projects: {
     title: "Projects",
     description:
-      "Dự án của Lê Ngọc Hà: LMS và hệ vận hành SAPP Academy; nền tảng quản trị, website B2B và newsletter của Tweet World Travel; module quản lý EVN Hà Nội.",
+      "Dự án của Lê Ngọc Hà: Payoo POS, chuyển AWS sang CMC Cloud, LMS và hệ vận hành SAPP Academy; nền tảng quản trị, website B2B, newsletter Tweet World Travel.",
   },
   contact: {
     title: "Contact",
@@ -129,7 +129,7 @@ export const SECTION_PAGES = {
   decisions: {
     title: "Leadership & Technical Decisions",
     description:
-      "Cách Lê Ngọc Hà dẫn dắt team và ra quyết định kỹ thuật: dẫn dắt bằng số liệu, chuẩn kỹ thuật, mentoring, monorepo và editor tự xây trên Tiptap.",
+      "Cách Lê Ngọc Hà dẫn dắt team và ra quyết định kỹ thuật: dẫn dắt bằng số liệu, chuẩn kỹ thuật, mentoring, monorepo, editor Tiptap và chuyển khỏi AWS.",
   },
   gallery: {
     title: "Gallery",

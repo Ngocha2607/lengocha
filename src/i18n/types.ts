@@ -110,12 +110,31 @@ export interface RoleCopy {
   highlights: readonly string[];
 }
 
-export type ProjectId = "lms" | "ops" | "subscriber" | "b2b" | "newsletter" | "evn";
+export type ProjectId =
+  | "payoo"
+  | "cloud"
+  | "lms"
+  | "ops"
+  | "subscriber"
+  | "b2b"
+  | "newsletter"
+  | "evn";
 
-/** The two lines of a project card that are prose; the rest is names and tags. */
+/**
+ * What a card with no screenshot draws in the image slot: one figure and one
+ * line under it. Both must already be in the card's own description, because
+ * the cover is decoration (`aria-hidden`) and the description is what is read.
+ */
+export interface ProjectCoverCopy {
+  figure: string;
+  caption: string;
+}
+
+/** The parts of a project card that are prose; the rest is names and tags. */
 export interface ProjectCopy {
   period: string;
   description: string;
+  cover?: ProjectCoverCopy;
 }
 
 export interface ContactCopy {
@@ -157,6 +176,10 @@ export interface DecisionCopy {
 
 export interface DecisionsCopy {
   statusLabels: Record<DecisionStatus, string>;
+  /** The link under an entry that has a write-up in the Writing window. */
+  writeUpLabel: string;
+  /** Below 700px the entry replaces the list; this takes the visitor back. */
+  backLabel: string;
   highlights: readonly HighlightCopy[];
   decisions: readonly DecisionCopy[];
 }
