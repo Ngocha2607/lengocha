@@ -97,7 +97,7 @@ src/
     seo.ts          # Per-page metadata builder (canonical, hreflang), meta-description overrides
     site.ts         # Origin, site title/description, Person JSON-LD
   types/
-    portos.ts       # Shared types and the PORTOS_ASSETS path constant
+    portos.ts       # Shared types and the ASSET_ROOT path constant
 public/
   assets/           # Served at /assets
     images/         # Wallpapers, dock and folder artwork
@@ -110,7 +110,7 @@ leftover of how this project was generated. It never reaches a URL or the
 client bundle, so it stays. The public assets used to sit under the same
 prefix, which put the template's name in og:image, the favicon and every image
 URL; they moved to `/assets`, and next.config.ts redirects the old prefix.
-`PORTOS_ASSETS` in `src/types/portos.ts` is the single source of the asset
+`ASSET_ROOT` in `src/types/portos.ts` is the single source of the asset
 prefix — asset URLs are built from it rather than written out by hand. The
 one exception is `next/font/local` in `app/_shared/document.tsx`, which needs
 literal paths.

@@ -132,9 +132,9 @@ function pageLocale(): AnalyticsLocale {
 
 /**
  * Logs every event to the console in development. In production, set
- * `localStorage["portos.analytics.debug"] = "1"` to see them too.
+ * `localStorage["desk.analytics.debug"] = "1"` to see them too.
  */
-const DEBUG_STORAGE_KEY = "portos.analytics.debug";
+const DEBUG_STORAGE_KEY = "desk.analytics.debug";
 
 function debugEnabled(): boolean {
   if (process.env.NODE_ENV !== "production") return true;

@@ -8,7 +8,7 @@ import { AnalyticsScripts } from "@/components/AnalyticsScripts";
 import { EN_META } from "@/i18n/en";
 import { HTML_LANG, OG_LOCALE, type Locale } from "@/i18n/locale";
 import { DEFAULT_OG_CARD, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
-import { PORTOS_ASSETS } from "@/types/portos";
+import { ASSET_ROOT } from "@/types/portos";
 
 /**
  * The `<html>` document both root layouts share — app/(vi)/layout.tsx and
@@ -112,8 +112,8 @@ export function siteMetadata(locale: Locale): Metadata {
       types: { "application/rss+xml": "/feed.xml" },
     },
     icons: {
-      icon: `${PORTOS_ASSETS}/seo/favicon.svg`,
-      apple: `${PORTOS_ASSETS}/seo/apple-touch-icon.png`,
+      icon: `${ASSET_ROOT}/seo/favicon.svg`,
+      apple: `${ASSET_ROOT}/seo/apple-touch-icon.png`,
     },
     openGraph: {
       type: "website",

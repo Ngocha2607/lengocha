@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-import { PORTOS_ASSETS } from "@/types/portos";
+import { ASSET_ROOT } from "@/types/portos";
 
 /**
  * A gallery tile. Not the shared `GalleryImage` type — that one carries a
@@ -245,7 +245,7 @@ function GalleryLightbox({
 
               <Image
                 key={tile.src}
-                src={`${PORTOS_ASSETS}/images/${tile.src}`}
+                src={`${ASSET_ROOT}/images/${tile.src}`}
                 alt={tile.alt}
                 width={1913}
                 height={912}
@@ -321,7 +321,7 @@ export function GalleryWindow() {
     // the sticky title bar and the body; WindowFrame renders children flush, so it lives here.
     <div className="flex w-full items-center justify-center px-5 pt-[50px] pb-[60px]">
       {/* Content */}
-      <div className="grid w-full grid-cols-1 gap-x-4 gap-y-5 min-[521px]:grid-cols-2 min-[880px]:max-w-[var(--portos-content-max)] min-[880px]:grid-cols-4">
+      <div className="grid w-full grid-cols-1 gap-x-4 gap-y-5 min-[521px]:grid-cols-2 min-[880px]:max-w-[var(--desk-content-max)] min-[880px]:grid-cols-4">
         {GALLERY_TILES.map((tile, i) => (
           <figure key={tile.src} className="flex min-w-0 flex-col gap-[6px]">
             {/* `data-no-drag` so opening a tile is not read as the start of a
@@ -341,7 +341,7 @@ export function GalleryWindow() {
               )}
             >
               <Image
-                src={`${PORTOS_ASSETS}/images/${tile.src}`}
+                src={`${ASSET_ROOT}/images/${tile.src}`}
                 alt={tile.alt}
                 width={1913}
                 height={912}

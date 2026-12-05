@@ -3,9 +3,9 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
-import { PORTOS_ASSETS } from "@/types/portos";
+import { ASSET_ROOT } from "@/types/portos";
 
-const BG_SRC = `${PORTOS_ASSETS}/images/preloader-bg.png`;
+const BG_SRC = `${ASSET_ROOT}/images/preloader-bg.png`;
 /**
  * Over-declared on purpose — but no longer by the same amount everywhere, which
  * is the part that broke this on phones.
@@ -201,7 +201,7 @@ export function PreLoader({ onFinish }: PreLoaderProps) {
             <div
               className={cn(
                 "relative z-[2] flex h-full w-full flex-col items-center justify-center gap-[10px] overflow-clip p-3",
-                !reduced && "portos-preloader-content",
+                !reduced && "desk-preloader-content",
               )}
             >
               {/* Same URL as the copy above, so this is a cache hit rather than a
@@ -251,7 +251,7 @@ export function PreLoader({ onFinish }: PreLoaderProps) {
                         key={`${character}-${index}`}
                         className={cn(
                           "inline-block whitespace-pre",
-                          !reduced && "portos-preloader-letter",
+                          !reduced && "desk-preloader-letter",
                         )}
                         style={{ "--i": index } as React.CSSProperties}
                       >
@@ -267,16 +267,16 @@ export function PreLoader({ onFinish }: PreLoaderProps) {
       </div>
 
       <style>{`
-        @keyframes portos-preloader-zoom {
+        @keyframes desk-preloader-zoom {
           from { transform: scale(3) translateY(24px); }
           to { transform: scale(1) translateY(0); }
         }
-        .portos-preloader-content {
+        .desk-preloader-content {
           opacity: 1;
-          animation: portos-preloader-zoom 1s ${EASE} both;
+          animation: desk-preloader-zoom 1s ${EASE} both;
         }
-        .portos-preloader-letter {
-          animation: portos-letter-in 0.5s ease-out both;
+        .desk-preloader-letter {
+          animation: desk-letter-in 0.5s ease-out both;
           animation-delay: calc(var(--i) * 30ms);
         }
       `}</style>

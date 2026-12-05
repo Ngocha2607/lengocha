@@ -13,7 +13,7 @@
   --font-mono: ui-monospace, SFMono-Regular, monospace;
   --font-heading: var(--font-display);
 
-  /* ---- PortOS design tokens (extracted from portos.framer.website) ---- */
+  /* ---- Desktop design tokens (measured from the original template) ---- */
   --color-os-surface: #f7f7f7;
   --color-os-white: #ffffff;
   --color-os-white-70: #ffffffb3;
@@ -169,9 +169,9 @@
 /* ------------------------------------------------------------------ */
 /* PortOS desktop shell                                                */
 /* The target renders as a single non-scrolling 100vh macOS desktop.   */
-/* Scoped under .portos-root so it cannot affect other routes.         */
+/* Scoped under .desk-root so it cannot affect other routes.         */
 /* ------------------------------------------------------------------ */
-.portos-root {
+.desk-root {
   background: var(--color-os-surface);
   overflow: hidden;
   height: 100dvh;
@@ -182,21 +182,21 @@
 }
 
 /* Window bodies scroll internally with a hidden scrollbar, as on the target. */
-.portos-scroll {
+.desk-scroll {
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: none;
   -ms-overflow-style: none;
   overscroll-behavior: contain;
 }
-.portos-scroll::-webkit-scrollbar {
+.desk-scroll::-webkit-scrollbar {
   width: 0;
   height: 0;
   display: none;
 }
 
 /* Per-letter reveal used by the pre-loader headline. */
-@keyframes portos-letter-in {
+@keyframes desk-letter-in {
   from {
     opacity: 0.001;
     filter: blur(10px);
@@ -211,9 +211,9 @@
 
 
 @media (prefers-reduced-motion: reduce) {
-  .portos-root *,
-  .portos-root *::before,
-  .portos-root *::after {
+  .desk-root *,
+  .desk-root *::before,
+  .desk-root *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
@@ -231,7 +231,7 @@
  * 640px wide, so without an overflow container of their own they would push the
  * whole window into horizontal scrolling.
  */
-.portos-prose {
+.desk-prose {
   font-family: var(--font-sf-text), ui-sans-serif, system-ui, sans-serif;
   font-size: 13px;
   line-height: 21px;
@@ -242,79 +242,79 @@
    further from the eye and its window has no 824px reading measure to lean on.
    Below the site's 810px breakpoint the prose steps up to a phone-native size. */
 @media (max-width: 809px) {
-  .portos-prose {
+  .desk-prose {
     font-size: 15px;
     line-height: 24px;
   }
 }
 
-.portos-prose > * + * {
+.desk-prose > * + * {
   margin-top: 16px;
 }
 
-.portos-prose h1,
-.portos-prose h2,
-.portos-prose h3,
-.portos-prose h4 {
+.desk-prose h1,
+.desk-prose h2,
+.desk-prose h3,
+.desk-prose h4 {
   font-family: var(--font-sf-display), ui-sans-serif, system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: -0.01em;
   color: rgb(0 0 0);
 }
 
-.portos-prose h2 {
+.desk-prose h2 {
   margin-top: 34px;
   font-size: 19px;
   line-height: 25px;
 }
 
-.portos-prose h3 {
+.desk-prose h3 {
   margin-top: 26px;
   font-size: 15px;
   line-height: 21px;
 }
 
-.portos-prose h4 {
+.desk-prose h4 {
   margin-top: 22px;
   font-size: 13px;
   line-height: 19px;
 }
 
-.portos-prose ul,
-.portos-prose ol {
+.desk-prose ul,
+.desk-prose ol {
   padding-left: 20px;
 }
 
-.portos-prose ul {
+.desk-prose ul {
   list-style: disc;
 }
 
-.portos-prose ol {
+.desk-prose ol {
   list-style: decimal;
 }
 
-.portos-prose li + li {
+.desk-prose li + li {
   margin-top: 6px;
 }
 
-.portos-prose a {
+.desk-prose a {
   color: rgb(0 0 0);
   text-decoration: underline;
   text-underline-offset: 2px;
   text-decoration-color: rgb(0 0 0 / 0.3);
 }
 
-.portos-prose a:hover {
+.desk-prose a:hover {
   text-decoration-color: rgb(0 0 0);
 }
 
-.portos-prose strong {
+.desk-prose strong {
   font-weight: 600;
   color: rgb(0 0 0);
 }
 
 /* Inline code. `pre code` resets this so a block does not get a second chip. */
-.portos-prose code {
+.desk-prose code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 12px;
   background: rgb(0 0 0 / 0.06);
@@ -322,7 +322,7 @@
   padding: 1px 5px;
 }
 
-.portos-prose pre {
+.desk-prose pre {
   overflow-x: auto;
   background: #1d1d1f;
   color: #f5f5f7;
@@ -332,7 +332,7 @@
   line-height: 19px;
 }
 
-.portos-prose pre code {
+.desk-prose pre code {
   background: none;
   border-radius: 0;
   padding: 0;
@@ -342,7 +342,7 @@
 
 /* The table itself cannot be the scroll container — `display: table` ignores
    `overflow` — so the wrapper carries it and the table is free to exceed it. */
-.portos-prose table {
+.desk-prose table {
   display: block;
   overflow-x: auto;
   width: 100%;
@@ -352,33 +352,33 @@
   white-space: nowrap;
 }
 
-.portos-prose th,
-.portos-prose td {
+.desk-prose th,
+.desk-prose td {
   border: 1px solid rgb(0 0 0 / 0.12);
   padding: 6px 10px;
   text-align: left;
   vertical-align: top;
 }
 
-.portos-prose th {
+.desk-prose th {
   background: rgb(0 0 0 / 0.04);
   font-weight: 600;
   color: rgb(0 0 0);
 }
 
-.portos-prose blockquote {
+.desk-prose blockquote {
   border-left: 2px solid rgb(0 0 0 / 0.15);
   padding-left: 14px;
   color: rgb(0 0 0 / 0.6);
 }
 
-.portos-prose img {
+.desk-prose img {
   max-width: 100%;
   height: auto;
   border-radius: 6px;
 }
 
-.portos-prose hr {
+.desk-prose hr {
   border: 0;
   border-top: 1px solid rgb(0 0 0 / 0.12);
   margin-top: 28px;

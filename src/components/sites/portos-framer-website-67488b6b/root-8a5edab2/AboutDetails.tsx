@@ -296,7 +296,7 @@ export function AboutExperience({ entries }: { entries: readonly ExperienceEntry
         >
           <defs>
             <linearGradient
-              id="portos-xp-rail"
+              id="desk-xp-rail"
               gradientUnits="userSpaceOnUse"
               x1="0"
               y1="0"
@@ -315,7 +315,7 @@ export function AboutExperience({ entries }: { entries: readonly ExperienceEntry
               />
             </linearGradient>
             <marker
-              id="portos-xp-arrow"
+              id="desk-xp-arrow"
               viewBox="0 0 10 10"
               refX="9"
               refY="5"
@@ -341,9 +341,9 @@ export function AboutExperience({ entries }: { entries: readonly ExperienceEntry
             x2={RAIL_X_END}
             y2={RAIL_Y_END}
             transform={`translate(${DOT / 2} 0)`}
-            stroke="url(#portos-xp-rail)"
+            stroke="url(#desk-xp-rail)"
             strokeWidth="1.5"
-            markerEnd="url(#portos-xp-arrow)"
+            markerEnd="url(#desk-xp-arrow)"
           />
         </svg>
 

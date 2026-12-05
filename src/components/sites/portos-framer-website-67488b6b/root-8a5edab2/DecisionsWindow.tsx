@@ -460,7 +460,7 @@ export function DecisionsWindow({ onOpenWriting }: DecisionsWindowProps) {
       <nav
         aria-label="Leadership and technical decisions"
         className={cn(
-          "portos-scroll w-full shrink-0 border-black/10 min-[700px]:block min-[700px]:w-[250px] min-[700px]:border-r",
+          "desk-scroll w-full shrink-0 border-black/10 min-[700px]:block min-[700px]:w-[250px] min-[700px]:border-r",
           showEntry && "max-[699px]:hidden",
         )}
       >
@@ -513,7 +513,7 @@ export function DecisionsWindow({ onOpenWriting }: DecisionsWindowProps) {
       <section
         ref={paneRef}
         className={cn(
-          "portos-scroll min-w-0 flex-1 px-6 py-6 min-[700px]:block",
+          "desk-scroll min-w-0 flex-1 px-6 py-6 min-[700px]:block",
           showEntry ? "max-[699px]:block" : "max-[699px]:hidden",
           // A phone's narrower gutter, so the text column is not squeezed, and
           // the same dock run-out as the list, so the write-up link at the

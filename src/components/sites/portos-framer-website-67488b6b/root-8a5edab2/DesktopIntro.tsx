@@ -8,7 +8,7 @@ import type { DesktopIntroCopy } from "@/i18n/types";
 import { cn } from "@/lib/utils";
 import { pathForApp, type SectionApp } from "@/lib/sections";
 import { SITE_TITLE } from "@/lib/site";
-import { PORTOS_ASSETS, type PortosAppId } from "@/types/portos";
+import { ASSET_ROOT, type PortosAppId } from "@/types/portos";
 import { WindowLink } from "./WindowLink";
 
 interface DesktopIntroProps {
@@ -66,7 +66,13 @@ const LINKS: { app: SectionApp; label: string; primary?: boolean }[] = [
  * without it, a visitor whose storage throws would click close and see nothing
  * happen.
  */
-const STORAGE_KEY = "portos.desktopIntro.closed";
+/**
+ * Renamed from a key that carried the template's name. The old one is not
+ * read, on purpose: reading it would ship that name in the bundle again, and
+ * the cost of dropping it is that a returning visitor who had closed the
+ * widget sees it once more.
+ */
+const STORAGE_KEY = "desk.introClosed";
 const storeListeners = new Set<() => void>();
 let closedThisVisit = false;
 
@@ -176,7 +182,7 @@ export function DesktopIntro({ isPageHeading, onOpen }: DesktopIntroProps) {
           )}
         >
           <Image
-            src={`${PORTOS_ASSETS}/images/traffic-close.svg`}
+            src={`${ASSET_ROOT}/images/traffic-close.svg`}
             alt=""
             width={18}
             height={18}

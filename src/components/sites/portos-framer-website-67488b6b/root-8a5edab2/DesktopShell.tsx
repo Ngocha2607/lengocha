@@ -7,7 +7,7 @@ import { useLocale } from "@/i18n/LocaleProvider";
 import { LOCALES, type Locale } from "@/i18n/locale";
 import { pathForApp } from "@/lib/sections";
 import {
-  PORTOS_ASSETS,
+  ASSET_ROOT,
   type PortosAppId,
   type WindowGeometry,
 } from "@/types/portos";
@@ -405,7 +405,7 @@ export function DesktopShell({
   };
 
   return (
-    <div className="portos-root">
+    <div className="desk-root">
       {/* Desktop background — swapped on request from the template's forest
           (`desktop-wallpaper.jpg`, 3840x2160) to a mountain shot. The forest stays
           on disk, unreferenced, so switching back is a one-line change.
@@ -424,7 +424,7 @@ export function DesktopShell({
             what the visitor is actually looking at. This was `priority`
             (deprecated in Next 16), which did the exact opposite. */}
       <Image
-        src={`${PORTOS_ASSETS}/images/mountain-bg.jpg`}
+        src={`${ASSET_ROOT}/images/mountain-bg.jpg`}
         alt=""
         fill
         loading="eager"
