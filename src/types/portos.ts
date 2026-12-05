@@ -24,8 +24,19 @@ export const PORTOS_PROFILES = {
   linkedin: "https://www.linkedin.com/in/ng%E1%BB%8Dc-h%C3%A0-l%C3%AA-886aa3228/",
 } as const;
 
-/** Root of every downloaded asset for this page. */
-export const PORTOS_ASSETS = "/sites/portos-framer-website-67488b6b/root-8a5edab2";
+/**
+ * Root of every static asset: images, fonts, favicons, the social card.
+ *
+ * It used to be `/sites/portos-framer-website-67488b6b/root-8a5edab2`, the
+ * path the project was generated with. That put the template's name in
+ * og:image, the favicon and every image URL, so anyone who had seen the
+ * template recognised it from a link preview. next.config.ts redirects the
+ * old prefix here, for scrapers and caches that still hold old URLs.
+ *
+ * The source folder under src/components keeps its long name: it never
+ * reaches a URL or the client bundle.
+ */
+export const PORTOS_ASSETS = "/assets";
 
 /** An item pinned to the dock. Either opens a window or leaves the site. */
 export interface DockItem {

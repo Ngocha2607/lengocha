@@ -83,7 +83,9 @@ const DOCK_ITEMS: DockItem[] = [
     alt: "GitHub",
     href: PORTOS_PROFILES.github,
     outbound: "github",
-    hideOnMobile: true,
+    // Shown on phones too. The live site hid it below 810px for room; the
+    // icons now shrink to fit instead (see APP_ICON_SIZE), and for an
+    // engineer's portfolio the GitHub link is not the one to drop.
   },
   {
     name: "Photos",
@@ -106,9 +108,24 @@ const TRASH_ITEM: DockItem = {
 const ICON_BASE =
   "block shrink-0 cursor-pointer rounded-none transition-transform duration-200 ease-[ease-out] hover:scale-90";
 
-/** 34px on mobile, 73px on tablet, 76px on desktop. */
-const APP_ICON_SIZE =
-  "size-[34px] min-[810px]:size-[73px] min-[1200px]:size-[76px]";
+/**
+ * Below 810px the icon size follows the screen width, at most the measured
+ * 34px. The bar there is the full width less the desktop's 20px gutters, and
+ * holds nine icons (eight apps and the trash) plus 75px of fixed spacing: 16px
+ * padding, 7 x 6px between apps, 2 x 8px either side of the divider, and the
+ * 1px divider. So an icon gets (100vw - 40 - 75) / 9.
+ *
+ * At a fixed 34px the dock used to run past its own bar on common phones —
+ * the trash stuck out 3px at 375, 11px at 360 and 31px at 320 — even with
+ * GitHub hidden, which is the only reason it was hidden. Now all nine fit
+ * from 320px up: 34px from 421px, ~30.6px at 390, ~27.2px at 360, and the
+ * 22px floor at 320, where 6px gaps still keep each target's 24px circle
+ * clear of its neighbours (WCAG 2.5.8's spacing exception).
+ *
+ * 73px on tablet, 76px on desktop, as measured.
+ */
+const MOBILE_ICON_SIZE = "size-[clamp(22px,calc((100vw_-_115px)/9),34px)]";
+const APP_ICON_SIZE = `${MOBILE_ICON_SIZE} min-[810px]:size-[73px] min-[1200px]:size-[76px]`;
 
 /**
  * The hover label macOS puts above a dock icon.
@@ -154,8 +171,8 @@ const TOOLTIP_CARET_CLASS =
   "absolute top-full left-1/2 h-0 w-0 -translate-x-1/2 " +
   "border-x-[6px] border-x-transparent border-t-[6px] border-t-black/60";
 
-/** 34px on mobile, 76px from tablet up — the trash never shrinks to 73. */
-const TRASH_ICON_SIZE = "size-[34px] min-[810px]:size-[76px]";
+/** The app icons' size on mobile, 76px from tablet up — the trash never shrinks to 73. */
+const TRASH_ICON_SIZE = `${MOBILE_ICON_SIZE} min-[810px]:size-[76px]`;
 
 /**
  * Per-icon inset, applied to the `<img>` so `object-contain` fits the artwork

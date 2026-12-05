@@ -8,6 +8,7 @@ import { AnalyticsScripts } from "@/components/AnalyticsScripts";
 import { EN_META } from "@/i18n/en";
 import { HTML_LANG, OG_LOCALE, type Locale } from "@/i18n/locale";
 import { DEFAULT_OG_CARD, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { PORTOS_ASSETS } from "@/types/portos";
 
 /**
  * The `<html>` document both root layouts share — app/(vi)/layout.tsx and
@@ -29,17 +30,17 @@ const sfProDisplay = localFont({
   display: "swap",
   src: [
     {
-      path: "../../../public/sites/portos-framer-website-67488b6b/root-8a5edab2/fonts/SFProDisplay-Regular.woff2",
+      path: "../../../public/assets/fonts/SFProDisplay-Regular.woff2",
       weight: "400",
       style: "normal",
     },
     {
-      path: "../../../public/sites/portos-framer-website-67488b6b/root-8a5edab2/fonts/SFProDisplay-Medium.woff2",
+      path: "../../../public/assets/fonts/SFProDisplay-Medium.woff2",
       weight: "500",
       style: "normal",
     },
     {
-      path: "../../../public/sites/portos-framer-website-67488b6b/root-8a5edab2/fonts/SFProDisplay-Bold.woff2",
+      path: "../../../public/assets/fonts/SFProDisplay-Bold.woff2",
       weight: "700",
       style: "normal",
     },
@@ -52,17 +53,17 @@ const sfProText = localFont({
   display: "swap",
   src: [
     {
-      path: "../../../public/sites/portos-framer-website-67488b6b/root-8a5edab2/fonts/SFProText-Thin.woff2",
+      path: "../../../public/assets/fonts/SFProText-Thin.woff2",
       weight: "200",
       style: "normal",
     },
     {
-      path: "../../../public/sites/portos-framer-website-67488b6b/root-8a5edab2/fonts/SFProText-Regular.woff2",
+      path: "../../../public/assets/fonts/SFProText-Regular.woff2",
       weight: "400",
       style: "normal",
     },
     {
-      path: "../../../public/sites/portos-framer-website-67488b6b/root-8a5edab2/fonts/SFProText-Semibold.woff2",
+      path: "../../../public/assets/fonts/SFProText-Semibold.woff2",
       weight: "600",
       style: "normal",
     },
@@ -77,7 +78,6 @@ const inspiration = Inspiration({
   display: "swap",
 });
 
-const ASSETS = "/sites/portos-framer-website-67488b6b/root-8a5edab2";
 
 /** The home page's meta description in each language. */
 export function siteDescription(locale: Locale): string {
@@ -112,8 +112,8 @@ export function siteMetadata(locale: Locale): Metadata {
       types: { "application/rss+xml": "/feed.xml" },
     },
     icons: {
-      icon: `${ASSETS}/seo/favicon.svg`,
-      apple: `${ASSETS}/seo/apple-touch-icon.png`,
+      icon: `${PORTOS_ASSETS}/seo/favicon.svg`,
+      apple: `${PORTOS_ASSETS}/seo/apple-touch-icon.png`,
     },
     openGraph: {
       type: "website",

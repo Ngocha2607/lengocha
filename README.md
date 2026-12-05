@@ -137,13 +137,14 @@ src/
   lib/              # cn(), Notion client, Notion-blocks-to-HTML, analytics, CV paths
   types/portos.ts   # Shared types and the PORTOS_ASSETS path constant
 public/
-  sites/portos-framer-website-67488b6b/root-8a5edab2/
-    images/ fonts/ seo/
+  assets/           # Served at /assets: images/ fonts/ seo/
 ```
 
-That long `sites/<site-key>/<page-key>/` path is a leftover of how the project
-was first generated. `PORTOS_ASSETS` in `src/types/portos.ts` is the single
-source of the prefix, so asset URLs are built from it rather than typed out.
+The long `sites/<site-key>/<page-key>/` folder under `src/components` is a
+leftover of how the project was first generated; it never reaches a URL. The
+public assets used to share that prefix and now live at `/assets` (the old
+URLs redirect). `PORTOS_ASSETS` in `src/types/portos.ts` is the single source
+of the asset prefix, so asset URLs are built from it rather than typed out.
 
 ## Notes for anyone editing this
 
