@@ -135,7 +135,7 @@ src/
     ui/             # shadcn/ui primitives
   i18n/en.ts        # Every English string; Vietnamese stays in its component
   lib/              # cn(), Notion client, Notion-blocks-to-HTML, analytics, CV paths
-  types/portos.ts   # Shared types and the PORTOS_ASSETS path constant
+  types/portos.ts   # Shared types and the ASSET_ROOT path constant
 public/
   assets/           # Served at /assets: images/ fonts/ seo/
 ```
@@ -143,7 +143,7 @@ public/
 The long `sites/<site-key>/<page-key>/` folder under `src/components` is a
 leftover of how the project was first generated; it never reaches a URL. The
 public assets used to share that prefix and now live at `/assets` (the old
-URLs redirect). `PORTOS_ASSETS` in `src/types/portos.ts` is the single source
+URLs redirect). `ASSET_ROOT` in `src/types/portos.ts` is the single source
 of the asset prefix, so asset URLs are built from it rather than typed out.
 
 ## Notes for anyone editing this

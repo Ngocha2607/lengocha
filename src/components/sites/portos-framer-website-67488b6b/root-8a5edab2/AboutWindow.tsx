@@ -5,7 +5,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { EN_ABOUT } from "@/i18n/en";
 import { useLocale } from "@/i18n/LocaleProvider";
 import type { AboutCopy } from "@/i18n/types";
-import { PORTOS_ASSETS, type AboutCounter } from "@/types/portos";
+import { ASSET_ROOT, type AboutCounter } from "@/types/portos";
 import { AboutBulletBlocks, AboutExperience, VI_TIMELINE } from "./AboutDetails";
 import { AboutTestimonials } from "./AboutTestimonials";
 import { useHydrated } from "./useHydrated";
@@ -180,7 +180,7 @@ export function AboutWindow({ rollCounters = true }: AboutWindowProps) {
             portrait's sticky containing block, so the pin releases here. */}
         <div className="flex w-full flex-col items-start justify-center gap-6 min-[880px]:flex-row">
           <Image
-            src={`${PORTOS_ASSETS}/images/Le_Ngoc_Ha.jpg`}
+            src={`${ASSET_ROOT}/images/Le_Ngoc_Ha.jpg`}
             alt="Lê Ngọc Hà"
             width={330}
             height={371}
@@ -194,7 +194,7 @@ export function AboutWindow({ rollCounters = true }: AboutWindowProps) {
             // levels carries `position: sticky`.
             //
             // 94px = 44 (title bar) + 50 (the content gap below it), and the 44 is
-            // the part that is easy to get wrong. `.portos-scroll` starts at the
+            // the part that is easy to get wrong. `.desk-scroll` starts at the
             // WINDOW's top edge with `padding-top: 0`, and the title bar is painted
             // OVER it — so a sticky offset is measured from the top of the title
             // bar, not from below it. `top-[50px]` therefore looks correct and is

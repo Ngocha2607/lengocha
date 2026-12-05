@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { pathForApp } from "@/lib/sections";
-import { PORTOS_ASSETS, type DesktopIcon, type PortosAppId } from "@/types/portos";
+import { ASSET_ROOT, type DesktopIcon, type PortosAppId } from "@/types/portos";
 import { WindowLink } from "./WindowLink";
 
 interface DesktopIconsProps {
@@ -16,7 +16,7 @@ interface DesktopIconButtonProps {
 }
 
 /** Every desktop folder shares one artwork — intrinsic 236x236, rendered 58x59. */
-const FOLDER_SRC = `${PORTOS_ASSETS}/images/folder.png`;
+const FOLDER_SRC = `${ASSET_ROOT}/images/folder.png`;
 
 const ABOUT: DesktopIcon = { label: "About", app: "about" };
 const EXPERIENCE: DesktopIcon = { label: "Experience", app: "experience" };

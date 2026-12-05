@@ -366,7 +366,7 @@ export function WritingWindow({
     const post = current?.post;
     return (
       <div data-no-drag className="px-5 pb-[60px]">
-        {/* The article deliberately does NOT follow `--portos-content-max`. Every
+        {/* The article deliberately does NOT follow `--desk-content-max`. Every
             other window widens when maximised; prose should not. At 13px, 1112px
             is roughly 150 characters a line, well past the point where the eye
             loses its place returning to the left margin. This stays a reading
@@ -477,7 +477,7 @@ export function WritingWindow({
               <div
                 ref={proseRef}
                 onClick={onProseClick}
-                className="portos-prose mt-8"
+                className="desk-prose mt-8"
                 dangerouslySetInnerHTML={{ __html: post.html }}
               />
             </article>
@@ -498,7 +498,7 @@ export function WritingWindow({
   return (
     <div className="px-5 pb-[60px]">
       {/* The card list DOES follow the frame — cards are art, not prose. */}
-      <div className="mx-auto w-full min-[880px]:max-w-[var(--portos-content-max)]">
+      <div className="mx-auto w-full min-[880px]:max-w-[var(--desk-content-max)]">
         {showListError ? (
           <div className="mt-6">
             <p className={NOTE_CLASS}>{listError}</p>

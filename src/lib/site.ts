@@ -1,4 +1,4 @@
-import { PORTOS_ASSETS, PORTOS_PROFILES } from "@/types/portos";
+import { ASSET_ROOT, PROFILE_LINKS } from "@/types/portos";
 
 /**
  * The canonical origin, shared by everything that writes absolute URLs:
@@ -53,7 +53,7 @@ export const SITE_DESCRIPTION =
  * with the "Fullstack Developer" headline), which replaced `og-image.png`, a
  * screenshot of the template-era desktop.
  */
-export const DEFAULT_OG_IMAGE = `${PORTOS_ASSETS}/seo/og-senior-frontend.png`;
+export const DEFAULT_OG_IMAGE = `${ASSET_ROOT}/seo/og-senior-frontend.png`;
 
 /**
  * The same card with the size and alt text the meta tags should carry. Next
@@ -104,8 +104,8 @@ export function personJsonLd() {
       url: "https://sapp.edu.vn",
     },
     url: HOME_URL,
-    image: `${SITE_URL}${PORTOS_ASSETS}/images/Le_Ngoc_Ha.jpg`,
-    sameAs: [PORTOS_PROFILES.github, PORTOS_PROFILES.linkedin],
+    image: `${SITE_URL}${ASSET_ROOT}/images/Le_Ngoc_Ha.jpg`,
+    sameAs: [PROFILE_LINKS.github, PROFILE_LINKS.linkedin],
   };
 }
 

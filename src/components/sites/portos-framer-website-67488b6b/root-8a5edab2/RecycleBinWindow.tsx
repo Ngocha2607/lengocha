@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { PORTOS_ASSETS, type GalleryImage } from "@/types/portos";
+import { ASSET_ROOT, type GalleryImage } from "@/types/portos";
 
 /**
  * One of the four decorations on the bin's top row. The live site gives them
@@ -22,21 +22,21 @@ interface BinShortcut {
 const BIN_SHORTCUTS: BinShortcut[] = [
   {
     name: "Contacts",
-    icon: `${PORTOS_ASSETS}/images/dock-contacts.png`,
+    icon: `${ASSET_ROOT}/images/dock-contacts.png`,
     width: 76,
     height: 76,
     imageClassName: "h-[76px] w-[76px] object-contain",
   },
   {
     name: "Messages",
-    icon: `${PORTOS_ASSETS}/images/dock-messages.png`,
+    icon: `${ASSET_ROOT}/images/dock-messages.png`,
     width: 76,
     height: 76,
     imageClassName: "h-[76px] w-[76px] object-contain",
   },
   {
     name: "About",
-    icon: `${PORTOS_ASSETS}/images/folder.png`,
+    icon: `${ASSET_ROOT}/images/folder.png`,
     width: 58,
     height: 59,
     imageClassName: "h-[59px] w-[58px] object-cover",
@@ -44,7 +44,7 @@ const BIN_SHORTCUTS: BinShortcut[] = [
   },
   {
     name: "Projects",
-    icon: `${PORTOS_ASSETS}/images/folder.png`,
+    icon: `${ASSET_ROOT}/images/folder.png`,
     width: 58,
     height: 59,
     imageClassName: "h-[59px] w-[58px] object-cover",
@@ -59,15 +59,15 @@ const BIN_SHORTCUTS: BinShortcut[] = [
  */
 const BIN_COLUMNS: GalleryImage[][] = [
   [
-    { src: `${PORTOS_ASSETS}/images/gallery-01.png`, height: 269 },
-    { src: `${PORTOS_ASSETS}/images/projects-10.png`, height: 158 },
+    { src: `${ASSET_ROOT}/images/gallery-01.png`, height: 269 },
+    { src: `${ASSET_ROOT}/images/projects-10.png`, height: 158 },
   ],
   [
-    { src: `${PORTOS_ASSETS}/images/gallery-04.png`, height: 225 },
-    { src: `${PORTOS_ASSETS}/images/gallery-07.png`, height: 225 },
+    { src: `${ASSET_ROOT}/images/gallery-04.png`, height: 225 },
+    { src: `${ASSET_ROOT}/images/gallery-07.png`, height: 225 },
   ],
-  [{ src: `${PORTOS_ASSETS}/images/gallery-06.png`, height: 182 }],
-  [{ src: `${PORTOS_ASSETS}/images/gallery-02.png`, height: 225 }],
+  [{ src: `${ASSET_ROOT}/images/gallery-06.png`, height: 182 }],
+  [{ src: `${ASSET_ROOT}/images/gallery-02.png`, height: 225 }],
 ];
 
 /**
@@ -123,11 +123,11 @@ export function RecycleBinWindow() {
                     height={image.height}
                     style={
                       {
-                        "--portos-ar": `194 / ${image.height}`,
-                        "--portos-h": `${image.height}px`,
+                        "--desk-ar": `194 / ${image.height}`,
+                        "--desk-h": `${image.height}px`,
                       } as React.CSSProperties
                     }
-                    className="aspect-[var(--portos-ar)] h-auto w-full rounded-none object-cover min-[880px]:h-[var(--portos-h)] min-[880px]:w-[194px]"
+                    className="aspect-[var(--desk-ar)] h-auto w-full rounded-none object-cover min-[880px]:h-[var(--desk-h)] min-[880px]:w-[194px]"
                   />
                 ))}
               </div>

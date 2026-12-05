@@ -105,7 +105,7 @@ function TurborepoIcon({ className }: StackIconProps) {
             width, stretching the ramp so far that only its first colour is ever
             visible. The mark rendered flat pink until this was set. */}
         <linearGradient
-          id="portos-turbo-gradient"
+          id="desk-turbo-gradient"
           gradientUnits="userSpaceOnUse"
           x1="2"
           y1="2"
@@ -121,10 +121,10 @@ function TurborepoIcon({ className }: StackIconProps) {
         cy="12"
         r="9.9"
         fill="none"
-        stroke="url(#portos-turbo-gradient)"
+        stroke="url(#desk-turbo-gradient)"
         strokeWidth="2.4"
       />
-      <circle cx="12" cy="12" r="4.2" fill="url(#portos-turbo-gradient)" />
+      <circle cx="12" cy="12" r="4.2" fill="url(#desk-turbo-gradient)" />
     </svg>
   );
 }

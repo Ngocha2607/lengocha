@@ -6,8 +6,8 @@ import { outboundLinkProps } from "@/lib/analytics";
 import { pathForApp } from "@/lib/sections";
 import { cn } from "@/lib/utils";
 import {
-  PORTOS_ASSETS,
-  PORTOS_PROFILES,
+  ASSET_ROOT,
+  PROFILE_LINKS,
   type DockItem,
   type PortosAppId,
 } from "@/types/portos";
@@ -34,35 +34,35 @@ interface DockProps {
 const DOCK_ITEMS: DockItem[] = [
   {
     name: "Finder",
-    icon: `${PORTOS_ASSETS}/images/dock-launchpad.png`,
+    icon: `${ASSET_ROOT}/images/dock-launchpad.png`,
     alt: "Projects",
     app: "projects",
     tooltip: "Projects",
   },
   {
     name: "Launchpad",
-    icon: `${PORTOS_ASSETS}/images/dock-finder.png`,
+    icon: `${ASSET_ROOT}/images/dock-finder.png`,
     alt: "Writing",
     app: "writing",
     tooltip: "Writing",
   },
   {
     name: "Contacts",
-    icon: `${PORTOS_ASSETS}/images/dock-messages.png`,
+    icon: `${ASSET_ROOT}/images/dock-messages.png`,
     alt: "Contact",
     app: "contact",
     tooltip: "Contact",
   },
   {
     name: "Messages",
-    icon: `${PORTOS_ASSETS}/images/dock-contacts.png`,
+    icon: `${ASSET_ROOT}/images/dock-contacts.png`,
     alt: "Resume",
     app: "resume",
     tooltip: "Resume",
   },
   {
     name: "Notes",
-    icon: `${PORTOS_ASSETS}/images/dock-notes.png`,
+    icon: `${ASSET_ROOT}/images/dock-notes.png`,
     alt: "Leadership & Technical Decisions",
     app: "decisions",
     tooltip: "Leadership & Technical Decisions",
@@ -72,16 +72,16 @@ const DOCK_ITEMS: DockItem[] = [
   // with them, so the mark always matches where the link actually goes.
   {
     name: "LinkedIn",
-    icon: `${PORTOS_ASSETS}/images/dock-linkedin.svg`,
+    icon: `${ASSET_ROOT}/images/dock-linkedin.svg`,
     alt: "LinkedIn",
-    href: PORTOS_PROFILES.linkedin,
+    href: PROFILE_LINKS.linkedin,
     outbound: "linkedin",
   },
   {
     name: "GitHub",
-    icon: `${PORTOS_ASSETS}/images/dock-github.svg`,
+    icon: `${ASSET_ROOT}/images/dock-github.svg`,
     alt: "GitHub",
-    href: PORTOS_PROFILES.github,
+    href: PROFILE_LINKS.github,
     outbound: "github",
     // Shown on phones too. The live site hid it below 810px for room; the
     // icons now shrink to fit instead (see APP_ICON_SIZE), and for an
@@ -89,7 +89,7 @@ const DOCK_ITEMS: DockItem[] = [
   },
   {
     name: "Photos",
-    icon: `${PORTOS_ASSETS}/images/dock-photos.png`,
+    icon: `${ASSET_ROOT}/images/dock-photos.png`,
     alt: "Gallery",
     app: "gallery",
     tooltip: "Gallery",
@@ -99,7 +99,7 @@ const DOCK_ITEMS: DockItem[] = [
 /** Sits outside the wrapper, after the divider. Stays 76px on tablet. */
 const TRASH_ITEM: DockItem = {
   name: "Recycle Bin",
-  icon: `${PORTOS_ASSETS}/images/dock-trash.png`,
+  icon: `${ASSET_ROOT}/images/dock-trash.png`,
   alt: "Recycle Bin",
   app: "recycleBin",
 };
@@ -249,7 +249,6 @@ function DockIcon({
       href={item.href}
       target="_blank"
       rel="noreferrer noopener"
-      data-framer-name={item.name}
       className={className}
       {...(item.outbound ? outboundLinkProps(item.outbound, "dock") : {})}
     >
@@ -260,8 +259,7 @@ function DockIcon({
       href={path}
       onOpen={() => onOpen(app)}
       // Lets the genie effect find the icon a window should collapse into.
-      data-portos-app={app}
-      data-framer-name={item.name}
+      data-desk-app={app}
       className={cn(className, "[-webkit-touch-callout:none]")}
     >
       {image}
@@ -270,8 +268,7 @@ function DockIcon({
     <button
       type="button"
       // Lets the genie effect find the icon a window should collapse into.
-      data-portos-app={app}
-      data-framer-name={item.name}
+      data-desk-app={app}
       className={className}
       onClick={app ? () => onOpen(app) : undefined}
     >
@@ -306,7 +303,8 @@ function DockIcon({
 export function Dock({ onOpen, dimmed = false }: DockProps) {
   return (
     <div
-      data-framer-name="Menu Bar"
+      // The genie aims at the bar when a window has no dock icon of its own.
+      data-dock
       className={cn(
         // `overflow-clip` is dropped from here and from Menu Wrapper below.
         // Both are transcribed from the live site, but the hover tooltip has to
@@ -324,7 +322,6 @@ export function Dock({ onOpen, dimmed = false }: DockProps) {
       )}
     >
       <div
-        data-framer-name="Menu Wrapper"
         className={cn(
           "flex items-center",
           "h-[34px] flex-1 justify-start gap-[6px]",
@@ -342,7 +339,6 @@ export function Dock({ onOpen, dimmed = false }: DockProps) {
         ))}
       </div>
       <div
-        data-framer-name="Line"
         className="h-[32px] w-px shrink-0 bg-[rgb(104,104,104)] min-[810px]:h-[72px]"
       />
       <DockIcon item={TRASH_ITEM} sizeClass={TRASH_ICON_SIZE} onOpen={onOpen} />

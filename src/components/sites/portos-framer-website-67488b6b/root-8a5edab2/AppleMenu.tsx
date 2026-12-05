@@ -5,8 +5,8 @@ import Image from "next/image";
 import { outboundLinkProps } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import {
-  PORTOS_ASSETS,
-  PORTOS_PROFILES,
+  ASSET_ROOT,
+  PROFILE_LINKS,
   type PortosAppId,
 } from "@/types/portos";
 
@@ -75,7 +75,7 @@ export function AppleMenu({ onOpen }: AppleMenuProps) {
         )}
       >
         <Image
-          src={`${PORTOS_ASSETS}/seo/favicon.svg`}
+          src={`${ASSET_ROOT}/seo/favicon.svg`}
           alt=""
           width={13}
           height={16}
@@ -112,7 +112,7 @@ export function AppleMenu({ onOpen }: AppleMenuProps) {
 
             <Menu.LinkItem
               className={ITEM_CLASS}
-              href={PORTOS_PROFILES.github}
+              href={PROFILE_LINKS.github}
               target="_blank"
               rel="noreferrer noopener"
               {...outboundLinkProps("github", "menu")}
@@ -124,7 +124,7 @@ export function AppleMenu({ onOpen }: AppleMenuProps) {
             </Menu.LinkItem>
             <Menu.LinkItem
               className={ITEM_CLASS}
-              href={PORTOS_PROFILES.linkedin}
+              href={PROFILE_LINKS.linkedin}
               target="_blank"
               rel="noreferrer noopener"
               {...outboundLinkProps("linkedin", "menu")}

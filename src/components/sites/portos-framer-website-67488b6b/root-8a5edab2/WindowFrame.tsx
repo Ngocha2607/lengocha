@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
 import { prefersReducedMotion, runGenie } from "./genie";
-import { PORTOS_ASSETS, type PortosAppId } from "@/types/portos";
+import { ASSET_ROOT, type PortosAppId } from "@/types/portos";
 
 interface WindowFrameProps {
   title: string;
@@ -92,7 +92,7 @@ const RESIZE_MS = 260;
 
 /**
  * How wide the content column inside a window may grow, published to the body as
- * `--portos-content-max`.
+ * `--desk-content-max`.
  *
  * 824 is measured: an 864px window less its 2 x 20px padding, which is exactly
  * what the live site's content spans. Hard-coding it was fine until maximise
@@ -168,10 +168,10 @@ type FrameMode = WindowMode | "auto";
  * arrives through the custom properties set inline in `auto` mode.
  */
 const AUTO_GEOMETRY_CLASS =
-  "w-screen max-w-none h-[calc(100dvh-29px)] top-[29px] cursor-default [--portos-content-max:none] " +
-  "min-[810px]:w-[var(--portos-window-w)] min-[810px]:max-w-[calc(100vw-16px)] " +
-  "min-[810px]:h-[var(--portos-window-h)] min-[810px]:top-[var(--portos-window-top)] " +
-  "min-[810px]:cursor-grab min-[810px]:[--portos-content-max:824px]";
+  "w-screen max-w-none h-[calc(100dvh-29px)] top-[29px] cursor-default [--desk-content-max:none] " +
+  "min-[810px]:w-[var(--desk-window-w)] min-[810px]:max-w-[calc(100vw-16px)] " +
+  "min-[810px]:h-[var(--desk-window-h)] min-[810px]:top-[var(--desk-window-top)] " +
+  "min-[810px]:cursor-grab min-[810px]:[--desk-content-max:824px]";
 
 /**
  * Below this a window opens maximised.
@@ -208,7 +208,7 @@ const getMobileServerSnapshot = () => null;
  * with no time or curve, and Framer drives it in a way that leaves
  * `getAnimations()` empty.
  *
- * The `portos-window-in` / `portos-window-out` keyframes that implemented it have
+ * The `desk-window-in` / `desk-window-out` keyframes that implemented it have
  * been removed from globals.css.
  *
  * That CSS carried a warning worth carrying forward: the entrance was written as
@@ -228,10 +228,10 @@ const getMobileServerSnapshot = () => null;
  * viewport-bottom-centre last resort only fires if the dock has not mounted.
  */
 function genieTargetRect(app: PortosAppId | undefined): DOMRect {
-  const dockIcon = app ? document.querySelector(`[data-portos-app="${app}"]`) : null;
+  const dockIcon = app ? document.querySelector(`[data-desk-app="${app}"]`) : null;
   if (dockIcon) return dockIcon.getBoundingClientRect();
 
-  const dock = document.querySelector('[data-framer-name="Menu Bar"]');
+  const dock = document.querySelector("[data-dock]");
   if (dock) {
     const r = dock.getBoundingClientRect();
     return new DOMRect(r.left + r.width / 2 - 38, r.top, 76, r.height);
@@ -541,9 +541,9 @@ export function WindowFrame({
               // window's own size. The transform matches what both settled
               // modes resolve to at zero offset, so hydrating changes no value
               // and the transition below has nothing to animate.
-              "--portos-window-w": `${width}px`,
-              "--portos-window-h": `${height}px`,
-              "--portos-window-top": `${top}px`,
+              "--desk-window-w": `${width}px`,
+              "--desk-window-h": `${height}px`,
+              "--desk-window-top": `${top}px`,
               zIndex,
               transformOrigin: "0% 100%",
               transform: "translate(-50%, 0px)",
@@ -557,7 +557,7 @@ export function WindowFrame({
               // Published to the subtree so a window's content can widen when the frame
               // does. Without it maximise grows the chrome and leaves the content
               // stranded at its 824px measured cap. See CONTENT_MAX.
-              "--portos-content-max": maximized ? CONTENT_MAX_MAXIMIZED : CONTENT_MAX,
+              "--desk-content-max": maximized ? CONTENT_MAX_MAXIMIZED : CONTENT_MAX,
               height: maximized ? `calc(100dvh - ${MENU_BAR_HEIGHT}px)` : height,
               top: maximized
                 ? MENU_BAR_HEIGHT
@@ -591,7 +591,7 @@ export function WindowFrame({
                 dragging || geometryJump.current
                   ? undefined
                   : `width ${RESIZE_MS}ms ease, height ${RESIZE_MS}ms ease, top ${RESIZE_MS}ms ease, transform ${RESIZE_MS}ms ease`,
-              // The cast is for `--portos-content-max`: React's CSSProperties has no
+              // The cast is for `--desk-content-max`: React's CSSProperties has no
               // index signature for custom properties, though it renders them fine.
             } as React.CSSProperties)
       }
@@ -610,7 +610,7 @@ export function WindowFrame({
           visibility: warping ? "hidden" : "visible",
         }}
       >
-        <div className="portos-scroll h-full w-full overflow-hidden rounded-[10px] bg-[#f7f7f7] shadow-[0_20px_60px_rgba(0,0,0,0.32),0_6px_18px_rgba(0,0,0,0.18)]">
+        <div className="desk-scroll h-full w-full overflow-hidden rounded-[10px] bg-[#f7f7f7] shadow-[0_20px_60px_rgba(0,0,0,0.32),0_6px_18px_rgba(0,0,0,0.18)]">
           {/* Title bar — sticky so it stays pinned while the body scrolls. */}
           <div className="sticky top-0 z-[1] flex h-11 shrink-0 items-center gap-4 bg-[#f7f7f7] p-3">
             {/* While minimised the lights are under 4px across, so they are taken
@@ -656,17 +656,17 @@ export function WindowFrame({
                   // ±4px sideways keeps neighbouring lights' zones from
                   // overlapping across the 8px gap; vertically there is nothing
                   // to collide with, so the zone spans most of the title bar.
-                  className="portos-light relative size-3 shrink-0 rounded-full before:absolute before:inset-x-[-4px] before:inset-y-[-8px] before:content-['']"
+                  className="desk-light relative size-3 shrink-0 rounded-full before:absolute before:inset-x-[-4px] before:inset-y-[-8px] before:content-['']"
                   style={{ background: light.colour }}
                 >
                   {/* 18x18 icon inside a 12x12 dot, so it overflows by 3px all round.
                       Hidden until this light itself is hovered. */}
                   <Image
-                    src={`${PORTOS_ASSETS}/images/${light.icon}`}
+                    src={`${ASSET_ROOT}/images/${light.icon}`}
                     alt=""
                     width={18}
                     height={18}
-                    className="portos-light-icon pointer-events-none absolute -inset-[3px] size-[18px] max-w-none object-cover opacity-0"
+                    className="desk-light-icon pointer-events-none absolute -inset-[3px] size-[18px] max-w-none object-cover opacity-0"
                   />
                 </button>
               ))}
@@ -694,9 +694,9 @@ export function WindowFrame({
         /* The icon is revealed by hovering that light alone — hovering the group
            does not reveal the other two, matching the live site. The dot's own
            colour is deliberately left alone: it does not change on hover there. */
-        .portos-light-icon { transition: opacity 0.12s ease-out; }
-        .portos-light:hover .portos-light-icon { opacity: 1; }
-        .portos-light:focus-visible .portos-light-icon { opacity: 1; }
+        .desk-light-icon { transition: opacity 0.12s ease-out; }
+        .desk-light:hover .desk-light-icon { opacity: 1; }
+        .desk-light:focus-visible .desk-light-icon { opacity: 1; }
       `}</style>
     </div>
   );

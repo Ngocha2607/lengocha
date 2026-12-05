@@ -8,7 +8,7 @@ import type { Locale } from "@/i18n/locale";
 import type { ProjectCoverCopy, ProjectId } from "@/i18n/types";
 import { outboundLinkProps } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
-import { PORTOS_ASSETS } from "@/types/portos";
+import { ASSET_ROOT } from "@/types/portos";
 import { WindowLink } from "./WindowLink";
 
 /**
@@ -349,7 +349,7 @@ function ProjectCardBody({
       <div className={cn("w-full min-h-0 overflow-clip", SHOT_ASPECT)}>
         {screenshot ? (
           <Image
-            src={project.src || `${PORTOS_ASSETS}/images/${project.image}`}
+            src={project.src || `${ASSET_ROOT}/images/${project.image}`}
             alt={project.alt}
             width={1913}
             height={912}
@@ -436,8 +436,8 @@ export function ProjectsWindow({ mode, onOpenWriting }: ProjectsWindowProps) {
             className={cn(
               "grid w-full items-start gap-x-4 gap-y-10",
               isList
-                ? "grid-cols-1 min-[880px]:max-w-[var(--portos-content-max)]"
-                : "grid-cols-1 min-[560px]:grid-cols-2 min-[880px]:grid-cols-3 min-[880px]:max-w-[var(--portos-content-max)]",
+                ? "grid-cols-1 min-[880px]:max-w-[var(--desk-content-max)]"
+                : "grid-cols-1 min-[560px]:grid-cols-2 min-[880px]:grid-cols-3 min-[880px]:max-w-[var(--desk-content-max)]",
             )}
           >
             {projects.map((project) => {

@@ -19,7 +19,7 @@ export type PortosAppId =
  * The owner profile links. Shared because both the dock and the menu bar offer
  * them, and two copies of a URL are two chances for one to go stale.
  */
-export const PORTOS_PROFILES = {
+export const PROFILE_LINKS = {
   github: "https://github.com/Ngocha2607",
   linkedin: "https://www.linkedin.com/in/ng%E1%BB%8Dc-h%C3%A0-l%C3%AA-886aa3228/",
 } as const;
@@ -36,11 +36,14 @@ export const PORTOS_PROFILES = {
  * The source folder under src/components keeps its long name: it never
  * reaches a URL or the client bundle.
  */
-export const PORTOS_ASSETS = "/assets";
+export const ASSET_ROOT = "/assets";
 
 /** An item pinned to the dock. Either opens a window or leaves the site. */
 export interface DockItem {
-  /** `data-framer-name` on the live site — kept so specs and code line up. */
+  /**
+   * The macOS app the icon is borrowed from (Finder, Notes, …): the React key,
+   * and the tooltip when `tooltip` is unset. Not rendered into the markup.
+   */
   name: string;
   icon: string;
   alt: string;

@@ -7,7 +7,7 @@ import { useLocale } from "@/i18n/LocaleProvider";
 import { LOCALES, type Locale } from "@/i18n/locale";
 import type { MenuBarCopy } from "@/i18n/types";
 import { cn } from "@/lib/utils";
-import { type PortosAppId, PORTOS_ASSETS } from "@/types/portos";
+import { type PortosAppId, ASSET_ROOT } from "@/types/portos";
 import { AppleMenu } from "./AppleMenu";
 
 interface MenuBarProps {
@@ -194,7 +194,7 @@ export function MenuBar({ name = "Lê Ngọc Hà", onOpen, onSearch, languageTar
             {NAV_ICONS.map((icon) => {
               const image = (
                 <Image
-                  src={`${PORTOS_ASSETS}/images/${icon.file}`}
+                  src={`${ASSET_ROOT}/images/${icon.file}`}
                   alt=""
                   width={icon.width}
                   height={icon.height}
