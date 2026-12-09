@@ -34,11 +34,11 @@ import { SITE_URL } from "@/lib/site";
  * wins when both are set. An empty id keeps that provider off entirely — no
  * script, no request.
  */
-/** The Umami Cloud website for lengocha.vercel.app (Settings → Websites → Website ID). */
+/** The Umami Cloud website, registered as lengocha.vercel.app (Settings → Websites → Website ID). */
 const DEFAULT_UMAMI_WEBSITE_ID = "df0cac59-728b-4bf7-b62f-a34f9c7ca70b";
 /** Optional. GA4 → Admin → Data streams → Measurement ID (`G-…`). */
 const DEFAULT_GA_MEASUREMENT_ID = "";
-/** The Cloudflare Web Analytics site for lengocha.vercel.app (its public beacon token). */
+/** The Cloudflare Web Analytics site, registered as lengocha.vercel.app (its public beacon token). */
 const DEFAULT_CF_BEACON_TOKEN = "83f92d6ddd0f41d68edff0bde44b2173";
 
 /** Umami website ids are UUIDs. Anything else is a paste error, not an id. */
@@ -70,7 +70,7 @@ export const CF_BEACON_TOKEN = validId(
 export const UMAMI_SCRIPT_SRC = "https://cloud.umami.is/script.js";
 export const CF_BEACON_SRC = "https://static.cloudflareinsights.com/beacon.min.js";
 
-/** The host the numbers belong to: the canonical origin's (lengocha.vercel.app). */
+/** The host the numbers belong to: the canonical origin's (lengocha.is-a.dev). */
 export const CANONICAL_HOST = new URL(SITE_URL).hostname;
 
 /** True only on the production site, never on localhost or a preview URL. */

@@ -4,7 +4,7 @@ import { NotionToMarkdown } from "notion-to-md";
 
 /**
  * Notion-backed "Writing" content — the same database that drives the Writing
- * section on lengocha.vercel.app, read directly rather than copied into this
+ * section on the site, read directly rather than copied into this
  * repo. Editing a post in Notion updates this site too.
  *
  * SERVER ONLY. `NOTION_TOKEN` is a secret and must never reach the browser, so

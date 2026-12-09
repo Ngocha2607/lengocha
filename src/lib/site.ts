@@ -6,8 +6,18 @@ import { ASSET_ROOT, PROFILE_LINKS } from "@/types/portos";
  * block. Overridable so a preview deployment can advertise its own origin.
  * Read at build/request time in server code only — no NEXT_PUBLIC_ value ever
  * needs to reach the browser bundle for this.
+ *
+ * lengocha.is-a.dev since 2026-12-09, registered through is-a-dev/register
+ * (domains/lengocha.json: an A record to Vercel; domains/_vercel.lengocha.json:
+ * the TXT that verifies it). It was lengocha.vercel.app before, and that host
+ * now 308s here path for path (next.config.ts), so every link already sent
+ * out keeps working. If NEXT_PUBLIC_SITE_URL is set in Vercel it wins over
+ * this default — it must say the same thing or be unset.
+ *
+ * Analytics follow this too: they only report on the canonical host
+ * (`onCanonicalHost` in lib/analytics.ts).
  */
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://lengocha.vercel.app";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://lengocha.is-a.dev";
 
 export const SITE_NAME = "Lê Ngọc Hà";
 
@@ -45,17 +55,20 @@ export const SITE_DESCRIPTION =
  * every edge, so the crops LinkedIn and Facebook apply do not cut it.
  *
  * A committed PNG rather than a generated route: the card changes when the
- * headline does, which is rarely. It was composed as HTML in the SF Pro faces
- * the site used at the time and screenshotted at exactly 1200x630; the site is
- * Inter now and the card was not redrawn. A picture of text is not a font
- * embed, but if you change the text, set the new card in Inter, regenerate it
- * the same way and
- * give the file a new name, so the scrapers' caches keyed on the old URL do
- * not keep serving the old card. It replaced `og-default.png` (the same card
- * with the "Fullstack Developer" headline), which replaced `og-image.png`, a
- * screenshot of the template-era desktop.
+ * headline or the domain does, which is rarely. Every line of text on it is
+ * Inter, like the site, set in HTML over the previous card's pixels (the
+ * wallpaper, window, portrait and lights are unchanged) and screenshotted at
+ * exactly 1200x630; each line was sized and placed so its ink matches the
+ * height and position of the line it replaced. Palette-encoded, 146KB.
+ *
+ * Change the text the same way and give the file a new name, so the
+ * scrapers' caches keyed on the old URL do not keep serving the old card.
+ * History: `og-lengocha-is-a-dev.png` (2026-12-09, Inter, the is-a.dev
+ * domain) replaced `og-senior-frontend.png` (SF Pro, lengocha.vercel.app),
+ * which replaced `og-default.png` (the "Fullstack Developer" headline), which
+ * replaced `og-image.png`, a screenshot of the template-era desktop.
  */
-export const DEFAULT_OG_IMAGE = `${ASSET_ROOT}/seo/og-senior-frontend.png`;
+export const DEFAULT_OG_IMAGE = `${ASSET_ROOT}/seo/og-lengocha-is-a-dev.png`;
 
 /**
  * The same card with the size and alt text the meta tags should carry. Next

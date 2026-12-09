@@ -40,7 +40,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
 /** The production host. Keep in step with SITE_URL in src/lib/site.ts. */
-const HOST = "lengocha.vercel.app";
+const HOST = "lengocha.is-a.dev";
 const ORIGIN = `https://${HOST}`;
 const SITEMAP_URL = `${ORIGIN}/sitemap.xml`;
 

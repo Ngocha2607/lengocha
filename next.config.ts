@@ -33,6 +33,22 @@ const nextConfig: NextConfig = {
    */
   async redirects() {
     return [
+      /**
+       * The site moved from lengocha.vercel.app to lengocha.is-a.dev on
+       * 2026-12-09 (SITE_URL in src/lib/site.ts). The old host still reaches
+       * this deployment, so it is sent across path for path — first, so it
+       * applies to everything below as well. An old CV link on the old host
+       * therefore takes two hops (host, then filename); both are permanent.
+       *
+       * Matched on the exact host, so preview deployments
+       * (lengocha-git-….vercel.app) and localhost are untouched.
+       */
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "lengocha.vercel.app" }],
+        destination: "https://lengocha.is-a.dev/:path*",
+        permanent: true,
+      },
       {
         source: "/Le-Ngoc-Ha-Senior-Frontend-Developer.pdf",
         destination: "/Le-Ngoc-Ha-Senior-Frontend-Engineer.pdf",

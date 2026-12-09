@@ -55,7 +55,7 @@ const SOCIAL_LINKS = [
     track: "linkedin",
   },
   // The site itself: not outbound, so not tracked.
-  { label: "Portfolio", href: "https://lengocha.vercel.app", Icon: Globe, track: null },
+  { label: "Portfolio", href: "https://lengocha.is-a.dev", Icon: Globe, track: null },
   // "CV" rather than "Résumé": the row is tight and the labels have to fit.
   // The href is the Vietnamese PDF; `socialHref` swaps in the English one on /en.
   { label: "CV", href: CV_PDF.vi.href, Icon: FileText, track: "cv" },
@@ -95,6 +95,8 @@ interface FormSubmitReply {
  *
  * One-time setup: the FIRST submission makes FormSubmit email an activation
  * link to this address; until it is clicked, submissions are held, not lost.
+ * FormSubmit activates per site, so a new domain (lengocha.is-a.dev, from
+ * 2026-12-09) needs one test submission and its activation link again.
  */
 const CONTACT_EMAIL = "ngocha2k0.ln@gmail.com";
 const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
@@ -186,8 +188,8 @@ export function ContactWindow() {
           // Says which language the visitor wrote from, so the reply can match.
           _subject:
             locale === "en"
-              ? "Portfolio contact (English page) — lengocha.vercel.app"
-              : "Portfolio contact — lengocha.vercel.app",
+              ? "Portfolio contact (English page) — lengocha.is-a.dev"
+              : "Portfolio contact — lengocha.is-a.dev",
           // A table-layout email instead of raw key/value lines.
           _template: "table",
           // The AJAX endpoint cannot show FormSubmit's captcha page, so it
