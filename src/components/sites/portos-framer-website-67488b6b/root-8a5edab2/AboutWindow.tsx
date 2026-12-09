@@ -237,7 +237,7 @@ export function AboutWindow({ rollCounters = true }: AboutWindowProps) {
                   </div>
                 </div>
 
-                {/* Signature — Inspiration, not SF Pro. */}
+                {/* Signature — Inspiration, not Inter. */}
                 <h2 className="font-signature text-[72px] leading-[86.4px] tracking-[-2.88px] text-black">
                   Hà
                 </h2>
