@@ -1,4 +1,4 @@
-# English copy — lengocha.vercel.app/en
+# English copy — lengocha.is-a.dev/en
 
 Every English string on the English pages, grouped by page, for review without reading code.
 
@@ -141,7 +141,7 @@ Vietnamese original: `ContactWindow.tsx`. The heading (“Let's talk”), field 
 - Location: “Hanoi, Vietnam · UTC+7”
 - After a successful send: “Sent — I will reply as soon as I can.”
 - After a failed send: “Sending failed. Please email me directly at ngocha2k0.ln@gmail.com.”
-- Email subject the owner receives: “Portfolio contact (English page) — lengocha.vercel.app”
+- Email subject the owner receives: “Portfolio contact (English page) — lengocha.is-a.dev”
 
 ## Resume — /en/resume
 

@@ -4,7 +4,7 @@ A personal portfolio that presents itself as a macOS desktop. There is a
 wallpaper, a menu bar with a live clock, folder icons, a dock, and windows you
 can open, focus, drag, minimise and maximise.
 
-**Live:** https://lengocha.vercel.app
+**Live:** https://lengocha.is-a.dev (https://lengocha.vercel.app redirects there)
 
 ## The windows
 
@@ -71,13 +71,13 @@ passes them to Bing, Yandex, Seznam, Naver and Yep, so nobody has to submit URLs
 by hand. Google does not take part; it reads `/sitemap.xml`.
 
 - **Key:** `public/2b40e7d1d99ed2b3326863a2aba6aa5c.txt`, served at
-  `https://lengocha.vercel.app/2b40e7d1d99ed2b3326863a2aba6aa5c.txt`. Its name
+  `https://lengocha.is-a.dev/2b40e7d1d99ed2b3326863a2aba6aa5c.txt`. Its name
   is the key and its only content is the key, with no trailing newline. It is
   public by design: it proves a submission comes from whoever controls the site.
   To rotate it, replace the file with a new `<32 hex chars>.txt`; the script
   finds it by its name.
 - **Script:** `scripts/indexnow.mjs` reads the **live** sitemap, keeps only URLs
-  on `lengocha.vercel.app`, checks the key file is live, and POSTs the list to
+  on `lengocha.is-a.dev`, checks the key file is live, and POSTs the list to
   `https://api.indexnow.org/indexnow`. 200 and 202 count as success; anything
   else exits non-zero.
 - **Only what changed:** IndexNow asks for changed URLs only, never the same

@@ -64,8 +64,8 @@ export const PAGE_UPDATED_AT = {
   experience: "2026-12-05T10:08:37+07:00", // Lighthouse 29 → 65; meta description
   projects: "2026-12-05T13:39:08+07:00", // Payoo POS and AWS -> CMC Cloud cards; LMS card results
   writing: "2026-11-27T16:00:33+07:00", // 2889d5f: English card for the AWS article
-  contact: "2026-12-05T10:08:37+07:00", // the CV link moved to the renamed PDFs
-  resume: "2026-12-05T10:08:37+07:00", // the CV's headline, 5+ years, Lighthouse 29 → 65
+  contact: "2026-12-09T21:30:06+07:00", // Portfolio link and mail subject on lengocha.is-a.dev
+  resume: "2026-12-09T21:30:06+07:00", // the CV prints and QR-codes lengocha.is-a.dev
   decisions: "2026-12-05T13:39:08+07:00", // two cloud-migration decisions; write-up links
   gallery: "2026-11-27T12:29:45+07:00", // 78ae9f0: the English page was added
 } as const satisfies Record<ContentPage, string>;

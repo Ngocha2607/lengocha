@@ -6,8 +6,8 @@
   "photoAlt": "Portrait of Lê Ngọc Hà",
   "footer": {
     "name": "Lê Ngọc Hà",
-    "site": "lengocha.vercel.app/en",
-    "href": "https://lengocha.vercel.app/en"
+    "site": "lengocha.is-a.dev/en",
+    "href": "https://lengocha.is-a.dev/en"
   },
   "pages": [
     {
@@ -32,8 +32,8 @@
             },
             {
               "icon": "globe",
-              "text": "lengocha.vercel.app/en",
-              "href": "https://lengocha.vercel.app/en"
+              "text": "lengocha.is-a.dev/en",
+              "href": "https://lengocha.is-a.dev/en"
             },
             {
               "icon": "github",
@@ -195,8 +195,8 @@
         {
           "type": "qr",
           "heading": "Portfolio",
-          "text": "lengocha.vercel.app/en",
-          "href": "https://lengocha.vercel.app/en"
+          "text": "lengocha.is-a.dev/en",
+          "href": "https://lengocha.is-a.dev/en"
         }
       ],
       "main": [
