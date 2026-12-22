@@ -1,0 +1,183 @@
+{
+  "lang": "vi",
+  "documentTitle": "Lê Ngọc Hà · AI Engineer · CV",
+  "name": "Lê Ngọc Hà",
+  "headline": "AI Engineer (Applied AI) · Fullstack",
+  "photoAlt": "Ảnh chân dung Lê Ngọc Hà",
+  "footer": {
+    "name": "Lê Ngọc Hà",
+    "site": "lengocha.is-a.dev",
+    "href": "https://lengocha.is-a.dev"
+  },
+  "pages": [
+    {
+      "sidebar": [
+        {
+          "type": "contact",
+          "heading": "Contact",
+          "items": [
+            {
+              "icon": "phone",
+              "text": "0964 972 693",
+              "href": "tel:+84964972693"
+            },
+            {
+              "icon": "mail",
+              "text": "ngocha2k0.ln@gmail.com",
+              "href": "mailto:ngocha2k0.ln@gmail.com"
+            },
+            {
+              "icon": "pin",
+              "text": "Hà Nội, Việt Nam"
+            },
+            {
+              "icon": "globe",
+              "text": "lengocha.is-a.dev",
+              "href": "https://lengocha.is-a.dev"
+            },
+            {
+              "icon": "github",
+              "text": "github.com/Ngocha2607",
+              "href": "https://github.com/Ngocha2607"
+            },
+            {
+              "icon": "linkedin",
+              "text": "in/ngọc-hà-lê-886aa3228",
+              "href": "https://www.linkedin.com/in/ng%E1%BB%8Dc-h%C3%A0-l%C3%AA-886aa3228/"
+            }
+          ]
+        },
+        {
+          "type": "rows",
+          "heading": "AI Stack",
+          "rows": [
+            "Python • FastAPI",
+            "LLM • OpenAI API (gpt-6-luna)",
+            "Prompt Design • Structured Output",
+            "MCP • Tool Calling",
+            "RAG Retrieval • Evaluation",
+            "BM25 • Embeddings • Hybrid Search",
+            "PhoWhisper • RapidOCR"
+          ]
+        },
+        {
+          "type": "rows",
+          "heading": "Backend Stack",
+          "rows": [
+            "NestJS • Node.js • Kafka",
+            "Java • Spring Boot",
+            "PostgreSQL • TypeORM"
+          ]
+        },
+        {
+          "type": "rows",
+          "heading": "Frontend Stack",
+          "rows": [
+            "React • Next.js • TypeScript",
+            "Redux Toolkit • Tailwind CSS"
+          ]
+        },
+        {
+          "type": "rows",
+          "heading": "Cloud & DevOps",
+          "rows": [
+            "AWS • Cloudflare Workers",
+            "Docker • GitLab CI/CD"
+          ]
+        },
+        {
+          "type": "rows",
+          "heading": "Languages",
+          "rows": [
+            "Tiếng Việt (bản ngữ)",
+            "Tiếng Anh: TOEIC 665/990"
+          ]
+        }
+      ],
+      "main": [
+        {
+          "type": "text",
+          "heading": "Professional Summary",
+          "paragraphs": [
+            "Kỹ sư phần mềm hơn 5 năm kinh nghiệm, phụ trách mảng AI tại SAPP Academy từ 08/2026. Phát triển AI chấm tự luận đang vận hành thực tế (**273 bài, 224 học viên**) và prototype xử lý video và truy xuất cho AI Tutor. Dự án cá nhân: MCP server **42 tool** kết nối Claude với Google Workspace, Jira và Confluence."
+          ]
+        },
+        {
+          "type": "entries",
+          "variant": "experience",
+          "heading": "Professional Experience",
+          "entries": [
+            {
+              "title": "Frontend Tech Lead · Phụ trách AI (từ 08/2026)",
+              "period": "03/2025 - Hiện tại",
+              "org": "SAPP Academy",
+              "bullets": [
+                "# AI",
+                "Phát triển **AI chấm bài tự luận** (Python, FastAPI, OpenAI API): **81% số câu giữ nguyên điểm AI** sau khi giảng viên rà soát 135 bài, tổng điểm lệch trung bình 2,5% thang điểm.",
+                "Khắc phục lỗi mất kết quả khi AI chấm một câu quá 60 giây (hàng đợi Kafka, giữ kết nối bằng tín hiệu định kỳ); từ đó **hơn 150 câu** dài như vậy đã chấm thành công.",
+                "Xây dựng prototype **pipeline video bài giảng cho AI Tutor** (PhoWhisper, OCR); tăng tỷ lệ nhận đúng thuật ngữ tài chính trong giọng nói **46% → 79%** trên đoạn thử nghiệm.",
+                "Đo phần truy xuất của RAG cho AI Tutor bằng bộ câu hỏi có đáp án: hybrid search đưa đúng đoạn vào top 3 ở **28/31 câu** (BM25: 26/31).",
+                "Đồng phát triển **trợ lý AI nội bộ** (LibreChat, MCP): biểu mẫu trong khung chat, chuyển cuộc chat từ AI sang chuyên viên.",
+                "# Nền tảng & Frontend",
+                "Giảm thời gian tải trang khóa học LMS **15,2s → 6,1s (-60%)**; dẫn dắt Frontend LMS và Ops, review toàn bộ MR.",
+                "Phụ trách backend **Payoo POS** (NestJS): tự động đối soát, đồng bộ HubSpot, SAP; 174 test case."
+              ]
+            },
+            {
+              "title": "Fullstack Developer",
+              "period": "03/2023 - 02/2025",
+              "org": "Tweet World Travel Group",
+              "bullets": [
+                "Phát triển **5 nền tảng TravelTech B2B** (React, Next.js, Spring Boot), **~1.000 người dùng/tháng**.",
+                "Tối ưu SSR và tài nguyên frontend, giảm thời gian tải trang **3,2s → 1,1s (-66%)**; hướng dẫn 3 lập trình viên junior."
+              ]
+            },
+            {
+              "title": "Frontend Developer",
+              "period": "10/2021 - 02/2023",
+              "org": "Minastik JSC · Onsite tại 3S Intersoft JSC",
+              "bullets": [
+                "Xây dựng giao diện cổng chăm sóc khách hàng và module quản lý điện lực cho **EVNHANOI** (React, Redux Toolkit)."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "entries",
+          "variant": "projects",
+          "heading": "Selected Projects",
+          "entries": [
+            {
+              "title": "Google MCP Gateway · Dự án cá nhân",
+              "period": "2026",
+              "text": [
+                "Xây dựng MCP server cho Claude thao tác trên Gmail, Drive, Calendar, Jira và Confluence theo quyền từng người: **42 tool, 447 test**; mở khóa bằng PIN ngoài cuộc chat để AI không thấy PIN."
+              ]
+            },
+            {
+              "title": "Chuyển hạ tầng AWS → CMC Cloud · SAPP Academy",
+              "period": "2026",
+              "text": [
+                "Dẫn dắt chuyển 16 app NestJS, GitLab và database production trong **7 tuần**: chi phí AWS cho dev và GitLab **về gần 0** mà không thuê thêm máy, database gián đoạn khoảng **2,5 phút**."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "entries",
+          "variant": "education",
+          "heading": "Education",
+          "entries": [
+            {
+              "title": "Đại học Bách Khoa Hà Nội",
+              "period": "2018 - 2022",
+              "notes": [
+                "Cử nhân Điện tử - Viễn thông; bài báo tại hội nghị REV ECIT 2021"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

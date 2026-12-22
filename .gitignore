@@ -49,4 +49,4 @@ next-env.d.ts
 temp/
 
 # CV build preview HTML (cv/build.mjs)
-cv/.out/
+cv/**/.out/

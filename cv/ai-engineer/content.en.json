@@ -1,0 +1,183 @@
+{
+  "lang": "en",
+  "documentTitle": "Lê Ngọc Hà · AI Engineer · CV",
+  "name": "Lê Ngọc Hà",
+  "headline": "AI Engineer (Applied AI) · Fullstack",
+  "photoAlt": "Portrait of Lê Ngọc Hà",
+  "footer": {
+    "name": "Lê Ngọc Hà",
+    "site": "lengocha.is-a.dev/en",
+    "href": "https://lengocha.is-a.dev/en"
+  },
+  "pages": [
+    {
+      "sidebar": [
+        {
+          "type": "contact",
+          "heading": "Contact",
+          "items": [
+            {
+              "icon": "phone",
+              "text": "+84 964 972 693",
+              "href": "tel:+84964972693"
+            },
+            {
+              "icon": "mail",
+              "text": "ngocha2k0.ln@gmail.com",
+              "href": "mailto:ngocha2k0.ln@gmail.com"
+            },
+            {
+              "icon": "pin",
+              "text": "Hanoi, Vietnam (UTC+7)"
+            },
+            {
+              "icon": "globe",
+              "text": "lengocha.is-a.dev/en",
+              "href": "https://lengocha.is-a.dev/en"
+            },
+            {
+              "icon": "github",
+              "text": "github.com/Ngocha2607",
+              "href": "https://github.com/Ngocha2607"
+            },
+            {
+              "icon": "linkedin",
+              "text": "in/ngọc-hà-lê-886aa3228",
+              "href": "https://www.linkedin.com/in/ng%E1%BB%8Dc-h%C3%A0-l%C3%AA-886aa3228/"
+            }
+          ]
+        },
+        {
+          "type": "rows",
+          "heading": "AI Stack",
+          "rows": [
+            "Python • FastAPI",
+            "LLM • OpenAI API (gpt-6-luna)",
+            "Prompt Design • Structured Output",
+            "MCP • Tool Calling",
+            "RAG Retrieval • Evaluation",
+            "BM25 • Embeddings • Hybrid Search",
+            "PhoWhisper • RapidOCR"
+          ]
+        },
+        {
+          "type": "rows",
+          "heading": "Backend Stack",
+          "rows": [
+            "NestJS • Node.js • Kafka",
+            "Java • Spring Boot",
+            "PostgreSQL • TypeORM"
+          ]
+        },
+        {
+          "type": "rows",
+          "heading": "Frontend Stack",
+          "rows": [
+            "React • Next.js • TypeScript",
+            "Redux Toolkit • Tailwind CSS"
+          ]
+        },
+        {
+          "type": "rows",
+          "heading": "Cloud & DevOps",
+          "rows": [
+            "AWS • Cloudflare Workers",
+            "Docker • GitLab CI/CD"
+          ]
+        },
+        {
+          "type": "rows",
+          "heading": "Languages",
+          "rows": [
+            "Vietnamese (native)",
+            "English (TOEIC 665/990)"
+          ]
+        }
+      ],
+      "main": [
+        {
+          "type": "text",
+          "heading": "Professional Summary",
+          "paragraphs": [
+            "Software engineer with over 5 years of experience, in charge of AI at SAPP Academy since 08/2026. Develops LLM essay grading used in production (**273 papers, 224 students**) and a video and retrieval prototype for an AI Tutor. Personal project: a **42-tool** MCP server connecting Claude to Google Workspace, Jira and Confluence."
+          ]
+        },
+        {
+          "type": "entries",
+          "variant": "experience",
+          "heading": "Professional Experience",
+          "entries": [
+            {
+              "title": "Frontend Tech Lead · In charge of AI (since 08/2026)",
+              "period": "03/2025 - Present",
+              "org": "SAPP Academy",
+              "bullets": [
+                "# AI",
+                "Developed **AI essay grading** (Python, FastAPI, OpenAI API): **81% of answers kept the AI score** after teachers reviewed 135 papers; totals changed by 2.5% of the scale on average.",
+                "Fixed lost results when grading one answer took over 60 seconds (Kafka queue, periodic keep-alive signals); **150+ such answers** have since been graded successfully.",
+                "Built a prototype **lecture video pipeline for the AI Tutor** (PhoWhisper, OCR); raised recognition of spoken finance terms from **46% to 79%** on a test segment.",
+                "Evaluated the retrieval step of the AI Tutor's RAG on a labelled question set: hybrid search put the right passage in the top 3 for **28 of 31** (BM25: 26).",
+                "Co-developed an **internal AI assistant** (LibreChat, MCP) with in-chat forms and AI-to-human handover.",
+                "# Platform & Frontend",
+                "Cut LMS course page load time **15.2s → 6.1s (-60%)**; led the LMS and Ops frontend and reviewed 100% of MRs.",
+                "Owned the **Payoo POS** backend (NestJS): automated reconciliation, HubSpot and SAP sync, 174 test cases."
+              ]
+            },
+            {
+              "title": "Fullstack Developer",
+              "period": "03/2023 - 02/2025",
+              "org": "Tweet World Travel Group",
+              "bullets": [
+                "Built **5 B2B TravelTech platforms** (React, Next.js, Spring Boot) serving **~1,000 users/month**.",
+                "Optimised SSR and frontend assets, cutting page load time **3.2s → 1.1s (-66%)**; mentored **3 junior developers**."
+              ]
+            },
+            {
+              "title": "Frontend Developer",
+              "period": "10/2021 - 02/2023",
+              "org": "Minastik JSC · Onsite at 3S Intersoft JSC",
+              "bullets": [
+                "Built the UI of the customer service portal and power management modules for **EVNHANOI** (React, Redux Toolkit)."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "entries",
+          "variant": "projects",
+          "heading": "Selected Projects",
+          "entries": [
+            {
+              "title": "Google MCP Gateway · Personal Project",
+              "period": "2026",
+              "text": [
+                "Built an MCP server that lets Claude work with Gmail, Drive, Calendar, Jira and Confluence under each user's own permissions: **42 tools, 447 tests**; PIN unlock happens outside the chat, so the AI never sees the PIN."
+              ]
+            },
+            {
+              "title": "AWS → CMC Cloud Migration · SAPP Academy",
+              "period": "2026",
+              "text": [
+                "Led the move of 16 NestJS apps, GitLab and a production database in **7 weeks**: AWS cost for dev and GitLab cut to **nearly zero** with no extra machines rented, about **2.5 minutes** of database downtime."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "entries",
+          "variant": "education",
+          "heading": "Education",
+          "entries": [
+            {
+              "title": "Hanoi University of Science and Technology",
+              "period": "2018 - 2022",
+              "notes": [
+                "Bachelor's degree in Electronics and Telecommunications; paper at the REV ECIT 2021 conference"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
